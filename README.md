@@ -30,6 +30,6 @@ single script that operates on an input text file and writes to stdout.
 
 |     Day     | Challenge                                     |  | Part 1 Time | Part 2 Time |  | Part 1 Runtime | Part 2 Runtime |
 |:-----------:|-----------------------------------------------|--|:-----------:|:-----------:|--|---------------:|---------------:|
-| [1](day01) |                                               |  |             |             |  |                |                |
+| [1](day01) |                                               |  |  00:20:27   | 00:25:32 |  |          40 ms |          40 ms |
 
 As of 2026-11-27 22:03:00 PST.
