@@ -6,13 +6,13 @@
 lines = File.readlines('sample2_1.txt', chomp: true)
 ANSWER = 32 # (in 49 ms)
 # lines = File.readlines('sample2_2.txt', chomp: true)
-# ANSWER = 33 # (in 57 ms)
+# ANSWER = 33 # (in 52 ms)
 # lines = File.readlines('sample2_3.txt', chomp: true)
-# ANSWER = 55 # (in 53 ms)
+# ANSWER = 55 # (in 55 ms)
 # lines = File.readlines('sample2_4.txt', chomp: true)
-# ANSWER = 103 # (in 53 ms)
+# ANSWER = 103 # (in 54 ms)
 # lines = File.readlines('input.txt', chomp: true)
-# ANSWER = 6313 # (in 82 ms)
+# ANSWER = 6313 # (in 47 ms)
 
 DISTANCES = {
   r: { r: 6, o: 1, y: 2, g: 3, b: 4, v: 5 },
@@ -23,37 +23,44 @@ DISTANCES = {
   v: { r: 1, o: 2, y: 3, g: 4, b: 5, v: 6 },
 }
 
-current_waypoint = :r
+histo = lines
+          .first
+          .chars
+          .tally
+          .transform_keys(&:to_sym)
 
-waypoints = lines
-              .first
-              .chars
-              .map(&:to_sym)
+puts "Histogram (#{histo.length})"
+puts '---------'
+puts histo
+puts
+
+current_waypoint = :r
+histo[current_waypoint] += 1
 
 distances = []
 
-until waypoints.empty?
-  prospects = DISTANCES[current_waypoint]
-                .map do | next_waypoint, distance |
-                  waypoints.include?(next_waypoint) ? [ next_waypoint, distance] : nil
-                end
-                .compact
-  best_prospect = prospects.max_by(&:last)
+until histo.empty?
+  puts "current waypoint: #{current_waypoint} #{histo[current_waypoint]}"
 
-  if best_prospect
-    puts "prospects: #{prospects.join(", ")}"
-    puts "best: #{best_prospect.join(", ")}"
+  count = histo.delete(current_waypoint) - 1
 
-    distances << best_prospect.last
-    waypoints.delete_at(waypoints.index(best_prospect.first))
+  distances << count * DISTANCES[current_waypoint][current_waypoint]
 
-    current_waypoint = best_prospect.first
-  end
+  next_waypoint = DISTANCES[current_waypoint]
+                    .select { | key | histo.include?(key) }
+                    .max_by(&:last)
+
+  current_waypoint = next_waypoint.first if next_waypoint
+  distances << next_waypoint.last if next_waypoint
+
+  puts "distances: #{distances.join(", ")}"
+  puts '----'
 end
 
 puts "Distances (#{distances.length})"
 puts '---------'
 puts distances.join(", ")
+puts
 
 total = distances.sum
 
