@@ -49,11 +49,17 @@ for the next;  so O(n<sup>2</sup>).
 
 Then, I thought, I don't need to go through every waypoint;  I just need to know
 how many there are of each color.  Om  my second attempt, I got a histogram and
-worked from that.  If there are N `r`s, I go through them in 6xN units.  From the
-last `r`, let's say the fartest next waypoint is `v` and there are M of them.  I
-travel 5 units to the first `v` and then 6x(M-1) units to the last `v`.  Since
-we start on `r`, I can just add 1 to the `r`s in the initial histogram and each
-loop becomes "distance to first one" (0 at first) plus 6x(X-1).  Rinse, lathe,
-repeat.  I go through the program (of length "n") in O(n) once to compute the
-histogram, and then loop through the "m" colors in O(m<sup>2</sup>).  Since m <<
-n, it should be much more efficient.
+worked from that.  If there are N `r`s, I go through them in 6xN units.  From
+the last `r`, let's say the farthest next waypoint is `v` and there are M of
+them.  I travel 5 units to the first `v` and then 6x(M-1) units to the last `v`.
+
+Since we start on `r`, I can just add 1 to the `r`s in the initial histogram and
+the main loop becomes:
+
+> distance to first one (0 at first) plus 6x(X-1)
+
+Rinse, lathe, repeat.
+
+I go through the program (of length "n") in O(n) once to compute the histogram,
+and then loop through the "m" colors in O(m<sup>2</sup>).  Since m << n, it
+should be much more efficient.
