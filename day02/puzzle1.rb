@@ -3,10 +3,16 @@
 # Login to https://adventofcode.com/2026/day/2/input to download 'input.txt'.
 
 # lines = readlines
-lines = File.readlines('sample.txt', chomp: true)
-ANSWER = 16 # (in 30 ms)
+lines = File.readlines('sample1_1.txt', chomp: true)
+ANSWER = 16 # (in 44 ms)
+# lines = File.readlines('sample1_2.txt', chomp: true)
+# ANSWER = 11 # (in ? ms)
+# lines = File.readlines('sample1_3.txt', chomp: true)
+# ANSWER = 30 # (in ? ms)
+# lines = File.readlines('sample1_4.txt', chomp: true)
+# ANSWER = 35 # (in ? ms)
 # lines = File.readlines('input.txt', chomp: true)
-# ANSWER = 3798 # (in 30 ms)
+# ANSWER = 3798 # (in 56 ms)
 
 DISTANCES = {
   r: { r: 6, o: 1, y: 2, g: 3, b: 4, v: 5 },
