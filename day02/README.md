@@ -11,9 +11,32 @@ six types of waypoints, it was just as quick to hard-code it.
 
 I could have computed the distance dynamically at each waypoint.  I could have
 zipped the program with itself, getting pairs of waypoints, and computed the
-distance for each pair.  No need for a map of maps, but I would end up
-re-calculating the same distance over and over.  I guess I could have cached
-them.
+distance for each pair.
+
+```ruby
+pairs = []
+
+File.readlines('input.txt', chomp: true)
+  .first
+  .chars
+  .reduce("r") do | current_waypoint, next_waypoint |
+    pairs << [ current_waypoint, next_waypoint ]
+    next_waypoint
+  end
+
+MASTER = "roygbvroygbv"
+
+puts pairs
+  .map do |pair|
+    i1 = MASTER.index(pair.first)
+    i2 = MASTER.index(pair.last, i1 + 1)
+    i2 - i1
+  end
+  .sum
+```
+
+No need for a map of maps, but I end up re-calculating the same distances over
+and over.  I guess I could have cached them.
 
 ## Puzzle 2
 
