@@ -9,11 +9,11 @@ ANSWER = 193050 # (in 40 ms)
 # ANSWER = 40129375 # (in 40 ms)
 
 ids = lines
-          .map(&:to_i)
-          .reduce(Hash.new(0)) { |acc, key| acc[key] += 1; acc }
-          .sort_by { | pair | pair[1] } # sort by count
-          .map { | pair | pair[0] } # Extract IDs
-          .take(3)
+        .tally
+        .sort_by(&:last) # sort by count
+        .map(&:first) # Extract IDs
+        .take(3)
+        .map(&:to_i)
 
 puts "IDs (#{ids.size})"
 puts '------'
