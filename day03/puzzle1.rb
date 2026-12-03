@@ -66,7 +66,7 @@ puts '------'
 puts coords
 puts
 
-def is_quare(map, coord, delta_x, delta_y)
+def square?(map, coord, delta_x, delta_y)
   map[coord.x][coord.y] == '#' &&
     map[coord.x + delta_x][coord.y] == '#' &&
     map[coord.x][coord.y + delta_y] == '#' &&
@@ -78,7 +78,7 @@ squares = coords.reduce([]) do |acc, coord|
   max_y = y_range.max - coord.y
   max_size = [max_x, max_y].min
   (1..max_size).each do |size|
-    if is_quare(map, coord, size, size)
+    if square?(map, coord, size, size)
       acc << [ coord, size ]
     end
   end

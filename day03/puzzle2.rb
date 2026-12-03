@@ -62,7 +62,7 @@ puts '------'
 puts coords
 puts
 
-def is_quare(map, coord, delta_x, delta_y)
+def square?(map, coord, delta_x, delta_y)
   p1 = Coord.new(coord.map, coord.x, coord.y)
   p2 = Coord.new(p1.map, p1.x + delta_x, p1.y + delta_y)
   p3 = Coord.new(p2.map, p2.x - delta_y, p2.y + delta_x)
@@ -86,7 +86,7 @@ squares = coords.reduce([]) do |acc, coord|
   max_size = Math.sqrt(max_x ** 2 + max_y ** 2)
   (1..max_size).each do |size|
     (1..size).each do |delta_x|
-      if is_quare(map, coord, delta_x, size - delta_x)
+      if square?(map, coord, delta_x, size - delta_x)
         acc << [ coord, size ]
       end
     end
