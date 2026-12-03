@@ -5,8 +5,8 @@ require './coord'
 # Login to https://adventofcode.com/2026/day/3/input to download 'input.txt'.
 
 # lines = readlines
-lines = File.readlines('sample2_1.txt', chomp: true)
-ANSWER = 1 # (in 56 ms)
+# lines = File.readlines('sample2_1.txt', chomp: true)
+# ANSWER = 1 # (in 56 ms)
 # lines = File.readlines('sample2_2.txt', chomp: true)
 # ANSWER = 1 # (in 40 ms)
 # lines = File.readlines('sample2_3.txt', chomp: true)
@@ -21,8 +21,8 @@ ANSWER = 1 # (in 56 ms)
 # ANSWER = 5 # (in 54 ms)
 # lines = File.readlines('sample2_8.txt', chomp: true)
 # ANSWER = 196 # (in 67 ms)
-# lines = File.readlines('input.txt', chomp: true)
-# ANSWER = 1242 # (in 23,517 ms)
+lines = File.readlines('input.txt', chomp: true)
+ANSWER = 1242 # (in 23,517 ms)
 
 # Renders the map (on *STDOUT* by default)
 def print_map(map, out = $stdout)
@@ -81,7 +81,9 @@ squares = coords.reduce([]) do |acc, coord|
   puts "coord #{coord}"
   puts '============'
 
-  max_size = [x_range.max, y_range.max].min
+  max_x = x_range.max - coord.x
+  max_y = y_range.max - coord.y
+  max_size = Math.sqrt(max_x ** 2 + max_y ** 2)
   (1..max_size).each do |size|
     (1..size).each do |delta_x|
       if is_quare(map, coord, delta_x, size - delta_x)
