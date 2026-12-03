@@ -30,7 +30,7 @@ single script that operates on an input text file and writes to stdout.
 
 |     Day     | Challenge                                     |  | Part 1 Time | Part 2 Time |  | Part 1 Runtime | Part 2 Runtime |
 |:-----------:|-----------------------------------------------|--|------------:|------------:|--|---------------:|---------------:|
-| [3](day03) | Find squares     |  |  46m 30s | 1h 46m 19s |  |          70 ms |          16,242 ms |
+| [3](day03) | Find squares     |  |  46m 30s | 1h 46m 19s |  |          74 ms |          16,242 ms |
 | [2](day02) | Find distance travelled between waypoints     |  |  20m 47s | 1h 2m 30s |  |          56 ms |          47 ms |
 | [1](day01) | Find top and bottom three IDs by count        |  |  20m 27s | 25m 32s |  |          53 ms |          54 ms |
 
