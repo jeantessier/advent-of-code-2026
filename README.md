@@ -28,8 +28,8 @@ single script that operates on an input text file and writes to stdout.
 
 ### Stats
 
-|     Day     | Challenge |  | Part 1 Time | Part 2 Time |  | Part 1 Runtime | Part 2 Runtime |
-|:-----------:|-----------------------------------------------|--|------------:|------------:|--|---------------:|---------------:|
+| Day | Challenge |  | Part 1 Time | Part 2 Time |  | Part 1 Runtime | Part 2 Runtime |
+|:-----------:|-----------------------------------------------|--|:-----------:|:-----------:|--|---------------:|---------------:|
 | 12 |  |  |  |  |  |  |  |
 | 11 |  |  |  |  |  |  |  |
 | 10 |  |  |  |  |  |  |  |
@@ -39,6 +39,6 @@ single script that operates on an input text file and writes to stdout.
 | 6 |  |  |  |  |  |  |  |
 | 5 |  |  |  |  |  |  |  |
 | 4 |  |  |  |  |  |  |  |
-| [3](day03) | Find squares |  | 46m 30s | 1h 46m 19s |  | 74 ms | 16,797 ms |
-| [2](day02) | Find distance travelled between waypoints |  | 20m 47s | 1h 2m 30s |  | 56 ms | 47 ms |
-| [1](day01) | Find top and bottom three IDs by count |  | 20m 27s | 25m 32s |  | 53 ms | 54 ms |
+| [3](day03) | Find squares |  | 00:46:30 | 01:46:19 |  | 74 ms | 16,797 ms |
+| [2](day02) | Find distance travelled between waypoints |  | 00:20:47 | 01:02:30 |  | 56 ms | 47 ms |
+| [1](day01) | Find top and bottom three IDs by count |  | 00:20:27 | 00:25:32 |  | 53 ms | 54 ms |
