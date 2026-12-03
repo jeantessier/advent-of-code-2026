@@ -5,8 +5,8 @@ require './coord'
 # Login to https://adventofcode.com/2026/day/3/input to download 'input.txt'.
 
 # lines = readlines
-# lines = File.readlines('sample1_1.txt', chomp: true)
-# ANSWER = 1 # (in ? ms)
+lines = File.readlines('sample1_1.txt', chomp: true)
+ANSWER = 1 # (in 53 ms)
 # lines = File.readlines('sample1_2.txt', chomp: true)
 # ANSWER = 1 # (in ? ms)
 # lines = File.readlines('sample1_3.txt', chomp: true)
@@ -25,8 +25,8 @@ require './coord'
 # ANSWER = 5 # (in ? ms)
 # lines = File.readlines('sample1_10.txt', chomp: true)
 # ANSWER = 30 # (in ? ms)
-lines = File.readlines('input.txt', chomp: true)
-ANSWER = 327 # (in 70 ms)
+# lines = File.readlines('input.txt', chomp: true)
+# ANSWER = 327 # (in 70 ms)
 
 # Renders the map (on *STDOUT* by default)
 def print_map(map, out = $stdout)
