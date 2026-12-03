@@ -5,8 +5,8 @@ require './coord'
 # Login to https://adventofcode.com/2026/day/3/input to download 'input.txt'.
 
 # lines = readlines
-lines = File.readlines('sample1_1.txt', chomp: true)
-ANSWER = 1 # (in 53 ms)
+# lines = File.readlines('sample1_1.txt', chomp: true)
+# ANSWER = 1 # (in 53 ms)
 # lines = File.readlines('sample1_2.txt', chomp: true)
 # ANSWER = 1 # (in ? ms)
 # lines = File.readlines('sample1_3.txt', chomp: true)
@@ -25,8 +25,8 @@ ANSWER = 1 # (in 53 ms)
 # ANSWER = 5 # (in ? ms)
 # lines = File.readlines('sample1_10.txt', chomp: true)
 # ANSWER = 30 # (in ? ms)
-# lines = File.readlines('input.txt', chomp: true)
-# ANSWER = 327 # (in 70 ms)
+lines = File.readlines('input.txt', chomp: true)
+ANSWER = 327 # (in 70 ms)
 
 # Renders the map (on *STDOUT* by default)
 def print_map(map, out = $stdout)
@@ -61,7 +61,7 @@ coords = x_range.collect do |x|
   .flatten
   .compact
 
-puts "Coords #{coords.length}"
+puts "Coords (#{coords.length})"
 puts '------'
 puts coords
 puts
@@ -77,12 +77,12 @@ squares = coords.reduce([]) do |acc, coord|
   max_x = x_range.max - coord.x
   max_y = y_range.max - coord.y
   max_size = [max_x, max_y].min
-  (1..max_size).each do |size|
-    if square?(map, coord, size, size)
-      acc << [ coord, size ]
-    end
-  end
-  acc
+
+  acc.concat(
+    (1..max_size)
+      .select { |size| square?(map, coord, size, size) }
+      .collect { |size| [ coord, size ] }
+  )
 end
 
 puts "Squares #{squares.length}"
