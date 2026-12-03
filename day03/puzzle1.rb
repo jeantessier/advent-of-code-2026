@@ -35,9 +35,7 @@ def print_map(map, out = $stdout)
   end
 end
 
-map = lines.map do |line|
-  line.chars
-end
+map = lines.map(&:chars)
 
 puts 'Map'
 puts '---'
@@ -81,7 +79,7 @@ squares = coords.reduce([]) do |acc, coord|
   acc.concat(
     (1..max_size)
       .select { |size| square?(map, coord, size, size) }
-      .collect { |size| [ coord, size ] }
+      .collect { |size| [coord, size] }
   )
 end
 
@@ -93,4 +91,4 @@ puts
 total = squares.length
 
 puts "Total: #{total}"
-puts "OK" if total == ANSWER
+puts 'OK' if total == ANSWER

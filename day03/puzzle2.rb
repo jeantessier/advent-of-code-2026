@@ -22,7 +22,7 @@ ANSWER = 1 # (in 56 ms)
 # lines = File.readlines('sample2_8.txt', chomp: true)
 # ANSWER = 196 # (in 67 ms)
 # lines = File.readlines('input.txt', chomp: true)
-# ANSWER = 1242 # (in 23,517 ms)
+# ANSWER = 1242 # (in 16,797 ms)
 
 # Renders the map (on *STDOUT* by default)
 def print_map(map, out = $stdout)
@@ -31,9 +31,7 @@ def print_map(map, out = $stdout)
   end
 end
 
-map = lines.map do |line|
-  line.chars
-end
+map = lines.map(&:chars)
 
 puts 'Map'
 puts '---'
@@ -68,7 +66,7 @@ def square?(map, coord, delta_x, delta_y)
   p3 = Coord.new(p2.map, p2.x - delta_y, p2.y + delta_x)
   p4 = Coord.new(p3.map, p3.x - delta_x, p3.y - delta_y)
 
-  return nil unless [ p1, p2, p3, p4 ].all?(&:valid?)
+  return unless [p1, p2, p3, p4].all?(&:valid?)
 
   map[p1.x][p1.y] == '#' &&
     map[p2.x][p2.y] == '#' &&
@@ -77,31 +75,30 @@ def square?(map, coord, delta_x, delta_y)
 end
 
 squares = coords.reduce([]) do |acc, coord|
-  puts '============'
-  puts "coord #{coord}"
-  puts '============'
+  puts "*** Exploring #{coord}"
 
   max_x = x_range.max - coord.x
   max_y = y_range.max - coord.y
-  max_size = Math.sqrt(max_x ** 2 + max_y ** 2)
-  (1..max_size).each do |size|
-    (1..size).each do |delta_x|
-      if square?(map, coord, delta_x, size - delta_x)
-        acc << [ coord, size ]
-      end
+  max_size = Math.sqrt(max_x**2 + max_y**2)
+
+  acc.concat(
+    (1..max_size).collect do |size|
+      (1..size)
+        .select { |delta_x| square?(map, coord, delta_x, size - delta_x) }
+        .collect { |delta_x| [coord, delta_x, size - delta_x] }
     end
-  end
-  acc
+    .flatten(1)
+  )
 end
 
 puts
 
 puts "Squares #{squares.length}"
 puts '-------'
-squares.each { |square| puts "#{square[0]} size: #{square[1]}" }
+squares.each { |square| puts "#{square[0]} delta_x: #{square[1]} delta_y: #{square[2]}" }
 puts
 
 total = squares.length
 
 puts "Total: #{total}"
-puts "OK" if total == ANSWER
+puts 'OK' if total == ANSWER
