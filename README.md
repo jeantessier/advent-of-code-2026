@@ -28,7 +28,7 @@ single script that operates on an input text file and writes to stdout.
 
 ### Stats
 
-|     Day     | Challenge |  | Part 1 Time | Part 2 Time |  | Part 1 Runtime | Part 2 Runtime |
+| Day | Challenge |  | Part&nbsp;1&nbsp;Time | Part&nbsp;2&nbsp;Time |  | Part&nbsp;1&nbsp;Runtime | Part&nbsp;2&nbsp;Runtime |
 |:-----------:|-----------------------------------------------|--|------------:|------------:|--|---------------:|---------------:|
 | 12 |  |  |  |  |  |  |  |
 | 11 |  |  |  |  |  |  |  |
