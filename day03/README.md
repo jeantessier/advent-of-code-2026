@@ -7,6 +7,12 @@ increasing size with that tree in the top left corner.  I can short-circuit some
 evaluations by skipping the last row, the last column, and sizes that would go
 outside the map.
 
+I tried an optimization.  Instead of trying all possible sizes from a given
+tree, I only need to check between it and the other trees on its row (using
+`Array#combination`).  I should be looking at fewer candidates, since I start
+from two trees already.  But the extra overhead made it take even longer than my
+initial solution.
+
 ## Puzzle 2
 
 I used a similar approach to Puzzle 1, but checking for squares for a given tree
