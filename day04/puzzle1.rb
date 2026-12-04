@@ -14,9 +14,9 @@ def analyze(barcode, offset = 0)
     .map.with_index { |c, i| [c, i + offset] }
     .reject { |ci| ci.first == '?' }
     .reduce(Hash.new { |h, k| h[k] = Array.new }) do |acc, ci|
-    acc[ci.first] << ci.last
-    acc
-  end
+      acc[ci.first] << ci.last
+      acc
+    end
 end
 
 def match?(barcode, size)
