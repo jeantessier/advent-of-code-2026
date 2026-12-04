@@ -3,7 +3,7 @@
 # Login to https://adventofcode.com/2026/day/4/input to download 'input.txt'.
 
 # lines = readlines
-lines = File.readlines('sample.txt', chomp: true)
+lines = File.readlines('sample1.txt', chomp: true)
 ANSWER = 16 # (in 109 ms)
 # lines = File.readlines('input.txt', chomp: true)
 # ANSWER = 7904 # (in 16,422 ms)
@@ -45,7 +45,9 @@ def generate_instructions_for(barcode, prefix = '')
     .min_by(&:size)
 end
 
-instructions = lines.collect do |barcode|
+barcodes = lines
+
+instructions = barcodes.collect do |barcode|
   puts "*** Generating instructions for \"#{barcode}\"..."
   instructions = generate_instructions_for barcode.sub(/\?+$/, '?')
   puts ">>> \"#{instructions}\"..."
@@ -59,7 +61,7 @@ puts '------------'
 instructions.each { |bi| puts "#{bi.first}: #{bi.last} (#{bi.last.size})" }
 puts
 
-puts "lines: #{lines.size}"
+puts "barcodes: #{barcodes.size}"
 puts "instructions: #{instructions.size}"
 puts
 
