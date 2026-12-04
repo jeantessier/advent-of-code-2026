@@ -1,7 +1,5 @@
 #!/usr/bin/env ruby
 
-require './coord'
-
 # Login to https://adventofcode.com/2026/day/4/input to download 'input.txt'.
 
 # lines = readlines
