@@ -11,7 +11,7 @@ ANSWER = 16 # (in 109 ms)
 INSTRUCTIONS = 'roygbv'.chars
 
 def prefix_match?(barcode, instructions)
-   instructions.chars.zip(barcode.chars).all? { |i, b| i == b || b == '?' }
+  instructions.chars.zip(barcode.chars).all? { |i, b| i == b || b == '?' }
 end
 
 def repeat_match?(barcode, instructions)
@@ -30,9 +30,7 @@ def generate_instructions_for(barcode, prefix = '')
   # Degenerate cases like '???' and '???b???'
   histo = barcode.chars.tally.except('?')
   return 'r' if histo.empty?
-  if histo.size == 1
-    return histo.keys.first
-  end
+  return histo.keys.first if histo.size == 1
 
   # Next position is specified
   next_char = barcode[prefix.size]
