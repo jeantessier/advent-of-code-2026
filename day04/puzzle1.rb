@@ -6,12 +6,12 @@
 lines = File.readlines('sample1.txt', chomp: true)
 ANSWER = 16 # (in 52 ms)
 # lines = File.readlines('input.txt', chomp: true)
-# ANSWER = 7904 # (in 109 ms)
+# ANSWER = 7904 # (in 88 ms)
 
-def analyze(barcode, offset = 0)
+def analyze(barcode)
   barcode
     .chars
-    .map.with_index { |c, i| [c, i + offset] }
+    .map.with_index { |c, i| [c, i] }
     .reject { |ci| ci.first == '?' }
     .reduce(Hash.new { |h, k| h[k] = Array.new }) do |acc, ci|
       acc[ci.first] << ci.last
@@ -19,9 +19,7 @@ def analyze(barcode, offset = 0)
     end
 end
 
-def match?(barcode, size)
-  analysis = analyze(barcode)
-
+def match?(analysis, size)
   return true if analysis.empty?
   return false if analysis.size > size
 
@@ -31,8 +29,10 @@ def match?(barcode, size)
 end
 
 def find_shortest(barcode)
+  analysis = analyze(barcode)
+
   (1..(barcode.size)).find do |size|
-    match?(barcode, size)
+    match?(analysis, size)
   end
 end
 

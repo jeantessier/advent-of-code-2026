@@ -94,6 +94,6 @@ calculate the modulo of ever-increasing sizes until I find one with all distinct
 modulo values.
 
 I tried this new approach with Puzzle 1 and the runtime went from 16,422ms down
-to **109ms**.
+to **88ms**.
 
-Puzzle 2, with its single 20,000 character barcode, finished in **6,072ms**.
+Puzzle 2, with its single 20,000 character barcode, finished in **669ms**.
