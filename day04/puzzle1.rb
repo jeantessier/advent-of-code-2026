@@ -4,66 +4,59 @@
 
 # lines = readlines
 lines = File.readlines('sample1.txt', chomp: true)
-ANSWER = 16 # (in 109 ms)
+ANSWER = 16 # (in 52 ms)
 # lines = File.readlines('input.txt', chomp: true)
-# ANSWER = 7904 # (in 16,422 ms)
+# ANSWER = 7904 # (in 109 ms)
 
-INSTRUCTIONS = 'roygbv'.chars
-
-def prefix_match?(barcode, instructions)
-  instructions.chars.zip(barcode.chars).all? { |i, b| i == b || b == '?' }
+def analyze(barcode, offset = 0)
+  barcode
+    .chars
+    .map.with_index { |c, i| [c, i + offset] }
+    .reject { |ci| ci.first == '?' }
+    .reduce(Hash.new { |h, k| h[k] = Array.new }) do |acc, ci|
+    acc[ci.first] << ci.last
+    acc
+  end
 end
 
-def repeat_match?(barcode, instructions)
-  return false if instructions.empty?
+def match?(barcode, size)
+  analysis = analyze(barcode)
 
-  repeat_factor = (barcode.size / instructions.size) + 1
-  side_by_side = barcode.chars.zip((instructions * repeat_factor).chars)
+  return true if analysis.empty?
+  return false if analysis.size > size
 
-  side_by_side.all? { |b, i| b.nil? || b == '?' || b == i }
+  modulos = analysis.map { |k, v| v.map { |pos| pos % size }.uniq }.flatten
+
+  modulos.uniq == modulos
 end
 
-def generate_instructions_for(barcode, prefix = '')
-  return unless prefix_match?(barcode, prefix)
-  return prefix if repeat_match?(barcode, prefix)
-
-  # Degenerate cases like '???' and '??b?????'
-  histo = barcode.chars.tally.except('?')
-  return 'r' if histo.empty?
-  return histo.keys.first if histo.size == 1
-
-  # Next position is specified
-  next_char = barcode[prefix.size]
-  return generate_instructions_for(barcode, prefix + next_char) unless next_char == '?'
-
-  # Next position is a wildcard
-  INSTRUCTIONS
-    .map { |c| generate_instructions_for barcode, prefix + c }
-    .compact
-    .min_by(&:size)
+def find_shortest(barcode)
+  (1..(barcode.size)).find do |size|
+    match?(barcode, size)
+  end
 end
 
 barcodes = lines
 
 instructions = barcodes.collect do |barcode|
-  puts "*** Generating instructions for \"#{barcode}\"..."
-  instructions = generate_instructions_for barcode.sub(/\?+$/, '?')
-  puts ">>> \"#{instructions}\"..."
-  [barcode, instructions]
+  puts "*** Finding shortest for \"#{barcode}\"..."
+  size = find_shortest barcode
+  puts ">>> \"#{size}\"..."
+  [barcode, size]
 end
 
 puts
 
 puts "Instructions (#{instructions.size})"
 puts '------------'
-instructions.each { |bi| puts "#{bi.first}: #{bi.last} (#{bi.last.size})" }
+instructions.each { |bi| puts "#{bi.first}: #{bi.last}" }
 puts
 
 puts "barcodes: #{barcodes.size}"
 puts "instructions: #{instructions.size}"
 puts
 
-total = instructions.map(&:last).map(&:size).sum
+total = instructions.map(&:last).sum
 
-puts "Total: #{total}"
+puts "Expected #{ANSWER} and was #{total}"
 puts 'OK' if total == ANSWER
