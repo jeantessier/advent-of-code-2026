@@ -27,7 +27,7 @@ def generate_instructions_for(barcode, prefix = '')
   return unless prefix_match?(barcode, prefix)
   return prefix if repeat_match?(barcode, prefix)
 
-  # Degenerate cases like '???' and '???b???'
+  # Degenerate cases like '???' and '??b?????'
   histo = barcode.chars.tally.except('?')
   return 'r' if histo.empty?
   return histo.keys.first if histo.size == 1
