@@ -1,6 +1,6 @@
 #!/usr/bin/env ruby
 
-# Login to https://adventofcode.com/2026/day/4/input to download 'input.txt'.
+# Login to https://adventofcode.com/2026/day/5/input to download 'input.txt'.
 
 require './fancy_microwave'
 
@@ -18,7 +18,7 @@ puts buttons
 puts
 
 levels = [
-  [FancyMicrowave.new('0', buttons)],
+  [FancyMicrowave.new(buttons)],
 ]
 
 puts "Level 0 (#{levels.last.size})"

@@ -1,14 +1,15 @@
 class FancyMicrowave
-  attr_reader :display, :buttons, :memory
+  attr_reader :buttons, :display, :display_size, :memory
 
-  def initialize(display = '0', buttons = [], memory = [])
+  def initialize(buttons, display = '0', display_size = 4, memory = [])
     @buttons = buttons
     @display = display
+    @display_size = display_size
     @memory = memory
   end
 
   def clone
-    FancyMicrowave.new(@display, @buttons.clone, @memory.clone)
+    FancyMicrowave.new(buttons, display, display_size, memory.clone)
   end
 
   def press(button)
@@ -35,11 +36,15 @@ class FancyMicrowave
   end
 
   def append(value)
-    @display = ((display.to_i * 10) + value).to_s
+    new_display = ((display.to_i * 10) + value).to_s
+
+    @display = new_display if new_display.size <= display_size || display == '0'
   end
 
   def multiply(value)
-    @display = (display.to_i * value).to_s
+    new_display = (display.to_i * value).to_s
+
+    @display = new_display if new_display.size <= display_size
   end
 
   def divide(value)
@@ -51,7 +56,9 @@ class FancyMicrowave
   end
 
   def octal
-    @display = format '%o', display.to_i
+    new_display = format '%o', display.to_i
+
+    @display = new_display if new_display.size <= display_size
   end
 
   def to_s
