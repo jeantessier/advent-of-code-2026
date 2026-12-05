@@ -37,7 +37,7 @@ single script that operates on an input text file and writes to stdout.
 | 8 |  |  |  |  |  |  |  |
 | 7 |  |  |  |  |  |  |  |
 | 6 |  |  |  |  |  |  |  |
-| [5](day05] |  |  |  |  |  |  |  |
+| [5](day05) |  |  | 01:37:41 |  |  | 58 ms |  |
 | [4](day04) | Find shortest set of instructions to recreate barcodes |  | 02:22:58 | 05:17:50 |  | 88 ms | 669 ms |
 | [3](day03) | Find squares |  | 00:46:30 | 01:46:19 |  | 74 ms | 16,797 ms |
 | [2](day02) | Find distance travelled between waypoints |  | 00:20:47 | 01:02:30 |  | 56 ms | 47 ms |
