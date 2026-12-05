@@ -12,7 +12,7 @@ I start at level 0 (0 buttons pressed) with a single microwave and an empty
 memory.
 
 At each new level, I take the previous level, clone its microwaves and press all
-the buttons, one per clone.  If there are `n` buttons, the size of each level
+the buttons, one per clone.  If there are _n_ buttons, the size of each level
 is:
 
 | level | size | sample `n = 6` | input `n = 9` |
@@ -28,5 +28,43 @@ all unique display values with `Enumerable#uniq`, convert them to integers with
 
 ## Puzzle 2
 
+Exhaustive search for all possible sequences that yield distinct values.  I
+expect some of these sequences to get pretty long, so my discrete levels from
+Puzzle 1 won't cut it.
 
+My first attempt was to do depth-first traversal of the solution space using
+recursion.  I used a set to track what I had seen so far, so I wouldn't get into
+an infinite loop like:
 
+```
+[9][bksp][9][bksp][9][bksp]...
+```
+
+It worked fine for displays of sizes 1, 2, and 3.  But size 4 gave me a stack
+overflow error.
+
+So I switched to breadth-first using an evolving list of candidates.  In the
+process, I tracked the size of the candidate pool and the longest sequence of
+key presses.
+
+A display of size _n_ can display a total of 10<sup>n</sup> - 1 numbers.  Their
+sum is given by ( n<sup>2</sup> - n ) / 2.  This provides a ceiling for the
+answer.
+
+### Stats For the Sample
+
+| size | # | total | max | longest | most |
+|:----:|--:|------:|----:|--------:|-----:|
+| 1 | 5 | 16 | 45 | 5 | 10 |
+| 2 | 88 | 3,980 | 4,950 | 10 | 129 |
+| 3 | 843 | 377,867 | 499,500 | 14 | 1,233 |
+| 4 | 8,040 | 35,332,647 | 49,995,000 | 16 | 12,132 |
+
+### Stats For the Input
+
+| size | # | total | max | longest | most |
+|:----:|--:|------:|----:|--------:|-----:|
+| 1 | 8 | 33 | 45 | 4 | 30 |
+| 2 | 90 | 4,236 | 4,950 | 9 | 325 |
+| 3 | 911 | 436,076 | 499,500 | 10 | 2,960 |
+| 4 | 8,890 | 35,332,647 | 49,995,000 | 12 | 27,100 |
