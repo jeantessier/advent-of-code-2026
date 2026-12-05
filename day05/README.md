@@ -1,4 +1,4 @@
-# [Day 04](https://adventofcode.com/2026/day/4)
+# [Day 05](https://adventofcode.com/2026/day/5)
 
 ## Puzzle 1
 
