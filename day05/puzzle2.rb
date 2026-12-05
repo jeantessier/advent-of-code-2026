@@ -3,6 +3,7 @@
 # Login to https://adventofcode.com/2026/day/5/input to download 'input.txt'.
 
 require './fancy_microwave'
+require './largest_value_tracker'
 
 # lines = readlines
 lines = File.readlines('sample.txt', chomp: true)
@@ -17,24 +18,12 @@ puts '-------'
 puts buttons
 puts
 
-class Largest
-  attr_reader :value
-
-  def initialize(value = 0)
-    @value = value
-  end
-
-  def <<(value)
-    @value = value if value > @value
-  end
-end
-
 values = Set.new
 candidates = [FancyMicrowave.new(buttons, '0', 4)]
 
 past_combos = Set.new
-longest_sequence = Largest.new
-most_candidates = Largest.new
+longest_sequence = LargestValueTracker.new
+most_candidates = LargestValueTracker.new
 
 until candidates.empty?
   microwave = candidates.shift
