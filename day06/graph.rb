@@ -1,9 +1,9 @@
 class Graph
-  attr_reader :graph, :anchors
+  attr_reader :graph, :anchors, :verbose
 
   LINE_REGEX = /(?<node>\d+)-(?<connections>\d+(,\d+)*)/
 
-  def initialize(lines)
+  def initialize(lines, **options)
     @graph = lines
       .map { |line| line.match LINE_REGEX }
       .compact
@@ -17,6 +17,8 @@ class Graph
         end
       acc
     end
+
+    @verbose = options[:verbose]
   end
 
   def size = graph.size
@@ -30,12 +32,12 @@ class Graph
 
   def corners
     @corners ||= begin
-      puts "Histo (#{histo.size})"
-      puts '-----'
-      histo
-        .sort
-        .each { |count, nodes| puts "#{count} --> #{nodes.sort.join(', ')}" }
-      puts
+      if verbose
+        puts "Histo (#{histo.size})"
+        puts '-----'
+        histo.sort.each { |count, nodes| puts "#{count} --> #{nodes.sort.join(', ')}" }
+        puts
+      end
 
       histo[2]
     end
@@ -43,10 +45,12 @@ class Graph
 
   def centers
     @center ||= begin
-      puts "Corners (#{corners.size})"
-      puts '-------'
-      puts corners.sort
-      puts
+      if verbose
+        puts "Corners (#{corners.size})"
+        puts '-------'
+        puts corners.sort
+        puts
+      end
 
       corner_distances = corners
                            .combination(2)
@@ -55,34 +59,38 @@ class Graph
       max_distance = corner_distances.max
       distance_to_center = max_distance / 2
 
-      puts 'Corner Distances'
-      puts '----------------'
-      puts "all: #{corner_distances.sort.join(', ')}"
-      puts "max: #{max_distance}"
-      puts "to center: #{distance_to_center}"
-      puts
+      if verbose
+        puts 'Corner Distances'
+        puts '----------------'
+        puts "all: #{corner_distances.sort.join(', ')}"
+        puts "max: #{max_distance}"
+        puts "to center: #{distance_to_center}"
+        puts
+      end
 
       all_nodes_from_corners = corners.reduce({}) do |acc, corner|
         acc[corner] = all_nodes_within_distance_from corner, distance_to_center
         acc
       end
 
-      puts 'All Nodes From Corners'
-      puts '----------------------'
-      all_nodes_from_corners.each do |corner, nodes|
-        puts "#{corner}: #{nodes.sort.join(', ')}"
+      if verbose
+        puts 'All Nodes From Corners'
+        puts '----------------------'
+        all_nodes_from_corners.each { |corner, nodes| puts "#{corner}: #{nodes.sort.join(', ')}" }
+        puts
       end
-      puts
 
       all_nodes_from_corners.values.reduce(&:intersection)
     end
   end
 
   def triangulate(anchors, target)
-    puts '*****   *****   *****   *****   *****'
-    puts "*****   Triagulating #{target}"
-    puts '*****   *****   *****   *****   *****'
-    puts
+    if verbose
+      puts '*****   *****   *****   *****   *****'
+      puts "*****   Triagulating #{target}"
+      puts '*****   *****   *****   *****   *****'
+      puts
+    end
 
     distances = anchors
                   .keys
@@ -91,18 +99,20 @@ class Graph
                     acc
                   end
 
-    puts 'Distances'
-    puts '---------'
-    distances.sort.each { |(anchor, distance)| puts "#{anchor} --> #{target}: #{distance}" }
-    puts
+    if verbose
+      puts 'Distances'
+      puts '---------'
+      distances.sort.each { |(anchor, distance)| puts "#{anchor} --> #{target}: #{distance}" }
+      puts
 
-    puts 'Equations'
-    puts '---------'
-    anchors.sort.each do |(anchor, coords)|
-      distance = distances[anchor]
-      puts "|x - #{coords.first}| + |y - #{coords.last}| = #{distance}"
+      puts 'Equations'
+      puts '---------'
+      anchors.sort.each do |(anchor, coords)|
+        distance = distances[anchor]
+        puts "|x - #{coords.first}| + |y - #{coords.last}| = #{distance}"
+      end
+      puts
     end
-    puts
 
     diamonds = anchors
                  .map { |anchor, (x, y)| [x, y, distances[anchor.to_s.to_i]] }
@@ -119,10 +129,12 @@ class Graph
                    .uniq
     end
 
-    puts 'Diamonds'
-    puts '--------'
-    diamonds.each { |points| puts points.map { |point| "(#{point.join(', ')})" }.join(' ') }
-    puts
+    if verbose
+      puts 'Diamonds'
+      puts '--------'
+      diamonds.each { |points| puts points.map { |point| "(#{point.join(', ')})" }.join(' ') }
+      puts
+    end
 
     diamonds.reduce(&:intersection)
   end

@@ -10,16 +10,11 @@ ANSWER = 6 # (in 49 ms)
 # lines = File.readlines('input.txt', chomp: true)
 # ANSWER = 538 # (in 207 ms)
 
-graph = Graph.new lines
+graph = Graph.new lines, verbose: true
 
 puts "Graph (#{graph.size})"
 puts '-----'
 puts graph
-puts
-
-puts "Corners (#{graph.corners.size})"
-puts '-------'
-puts graph.corners.sort
 puts
 
 puts "Centers (#{graph.centers.size})"
