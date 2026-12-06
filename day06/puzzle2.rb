@@ -46,30 +46,33 @@ puts "all: #{corner_distances.sort.join(', ')}"
 puts "side length: #{side_length}"
 puts
 
-corner_coordinates = graph.corners.map { |corner| graph.triangulate(ANCHORS, side_length, corner) }
+corner_coordinates = graph.corners.map { |corner| graph.triangulate(ANCHORS, corner) }
 
 puts "Corner Coordinates (#{corner_coordinates.size})"
 puts '------------------'
-corner_coordinates.each { |points| puts points.map { |point| "(#{point.join(', ')})" }.join(' ') }
+corner_coordinates.each { |points| puts "#{points.map { |point| "(#{point.join(', ')})" }.join(' ') } [#{points.size}]" }
 puts
 
-x_range = (corner_coordinates.flatten(1).map(&:first).min)..(corner_coordinates.flatten(1).map(&:first).max)
-y_range = (corner_coordinates.flatten(1).map(&:last).min)..(corner_coordinates.flatten(1).map(&:last).max)
-
-puts "Ranges"
-puts '------'
-puts "X range: #{x_range} (#{x_range.size})"
-puts "Y range: #{y_range} (#{y_range.size})"
+puts "Centers (#{graph.centers.size})"
+puts '-------'
+puts graph.centers.sort
 puts
 
-intersection = graph.triangulate(ANCHORS, side_length, TARGET, x_range, y_range)
+center_coordinates = graph.centers.map { |center| graph.triangulate(ANCHORS, center) }
 
-puts "Intersection (#{intersection.size})"
-puts '------------'
-puts intersection.map { |point| "(#{point.join(', ')})" }.join(' ')
+puts "Center Coordinates (#{center_coordinates.size})"
+puts '------------------'
+center_coordinates.each { |points| puts "#{points.map { |point| "(#{point.join(', ')})" }.join(' ') } [#{points.size}]" }
 puts
 
-answer = intersection.first
+target_coordinates = graph.triangulate(ANCHORS, TARGET)
+
+puts "Target Coordinates (#{target_coordinates.size})"
+puts '------------------'
+puts target_coordinates.map { |point| "(#{point.join(', ')})" }.join(' ')
+puts
+
+answer = target_coordinates.first
 
 puts "Expected #{ANSWER} and was #{answer}"
 puts 'OK' if answer == ANSWER

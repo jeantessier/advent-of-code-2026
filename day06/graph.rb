@@ -74,18 +74,11 @@ class Graph
       end
       puts
 
-      intersection = all_nodes_from_corners.values.reduce(&:intersection)
-
-      puts 'Intersection'
-      puts '------------'
-      puts intersection.sort.join(', ')
-      puts
-
-      intersection
+      all_nodes_from_corners.values.reduce(&:intersection)
     end
   end
 
-  def triangulate(anchors, side_length, target, x_range_param = nil, y_range_param = nil)
+  def triangulate(anchors, target)
     puts '*****   *****   *****   *****   *****'
     puts "*****   Triagulating #{target}"
     puts '*****   *****   *****   *****   *****'
@@ -114,20 +107,16 @@ class Graph
     diamonds = anchors
                  .map { |anchor, (x, y)| [x, y, distances[anchor.to_s.to_i]] }
                  .collect do |x, y, distance|
-      x_range = x_range_param || ((x-side_length)..(x+side_length))
-      y_range = y_range_param || ((y-side_length)..(y+side_length))
-
-      (0..distance).collect do |delta|
-        [
-          [x + delta, y + (distance - delta)],
-          [x + delta, y - (distance - delta)],
-          [x - delta, y + (distance - delta)],
-          [x - delta, y - (distance - delta)],
-        ]
-      end
+                   (0..distance).collect do |delta|
+                     [
+                       [x + delta, y + (distance - delta)],
+                       [x + delta, y - (distance - delta)],
+                       [x - delta, y + (distance - delta)],
+                       [x - delta, y - (distance - delta)],
+                     ]
+                   end
                    .flatten(1)
                    .uniq
-                   .select { |point| x_range.include?(point.first) && y_range.include?(point.last) }
     end
 
     puts 'Diamonds'
