@@ -6,9 +6,9 @@ LINE_REGEX = /(?<node>\d+)-(?<connections>\d+(,\d+)*)/
 
 # lines = readlines
 lines = File.readlines('sample.txt', chomp: true)
-ANSWER = 6 # (in 40 ms)
+ANSWER = 6 # (in 49 ms)
 # lines = File.readlines('input.txt', chomp: true)
-# ANSWER = 538 # (in 179 ms)
+# ANSWER = 538 # (in 207 ms)
 
 graph = lines
   .map { |line| line.match LINE_REGEX }
@@ -16,16 +16,17 @@ graph = lines
   .reduce(Hash.new { |h, k| h[k] = Array.new }) do |acc, match|
     match[:connections]
       .split(',')
+      .map(&:to_i)
       .each do |connection|
-        acc[match[:node]] << connection
-        acc[connection] << match[:node]
+        acc[match[:node].to_i] << connection
+        acc[connection] << match[:node].to_i
       end
     acc
   end
 
 puts "Graph (#{graph.size})"
 puts '-----'
-puts graph.map { |node, connections| "#{node} --> #{connections.join(', ')}" }
+puts graph.sort.map { |node, connections| "#{node} --> #{connections.sort.join(', ')}" }
 puts
 
 histo = graph.reduce(Hash.new { |h, k| h[k] = Array.new }) do |acc, (node, connections)|
@@ -67,7 +68,7 @@ max_distance = corner_distances.max
 distance_to_center = max_distance / 2
 
 puts 'Corner Distances'
-puts '---------'
+puts '----------------'
 puts "all: #{corner_distances.sort.join(', ')}"
 puts "max: #{max_distance}"
 puts "to center: #{distance_to_center}"
