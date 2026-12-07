@@ -109,6 +109,8 @@ various points, segments, diamond figures, etc.
 My initial solution tried to triangulate the target node `2026` from the three
 known nodes `1`, `2`, `3`.  It worked for the sample, but failed with the real
 input where the areas touch edge on, creating a segment for the intersection.
+See the [visualization](https://www.desmos.com/calculator/r96jsq5tlx?lang=en) on
+Desmos.
 
 I tried to triangulate the corners based on nodes `1`, `2`, `3` and got a
 segment for each one again.  But there was only one set of coordinates that
