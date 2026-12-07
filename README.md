@@ -35,7 +35,7 @@ single script that operates on an input text file and writes to stdout.
 | 10 |  |  |  |  |  |  |  |
 | 9 |  |  |  |  |  |  |  |
 | 8 |  |  |  |  |  |  |  |
-| 7 |  |  |  |  |  |  |  |
+| [7](day07) |  |  |  |  |  |  |  |
 | [6](day06) | Find center node and target node in a connected graph |  | 01:19:33 | 22:29:48 |  | 207 ms | 258 ms |
 | [5](day05) | How many numbers can I generate by pressing buttons |  | 01:37:41 | 04:35:25 |  | 58 ms | 363 ms |
 | [4](day04) | Find shortest set of instructions to recreate barcodes |  | 02:22:58 | 05:17:50 |  | 88 ms | 669 ms |
