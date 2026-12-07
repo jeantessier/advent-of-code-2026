@@ -43,6 +43,10 @@ class Graph
     end
   end
 
+  def corner_distances
+    @corner_distances ||= corners.combination(2).map { |pair| distance *pair }
+  end
+
   def centers
     @center ||= begin
       if verbose
@@ -51,10 +55,6 @@ class Graph
         puts corners.sort
         puts
       end
-
-      corner_distances = corners
-                           .combination(2)
-                           .map { |pair| distance *pair }
 
       max_distance = corner_distances.max
       distance_to_center = max_distance / 2
@@ -116,18 +116,7 @@ class Graph
 
     diamonds = anchors
                  .map { |anchor, (x, y)| [x, y, distances[anchor.to_s.to_i]] }
-                 .collect do |x, y, distance|
-                   (0..distance).collect do |delta|
-                     [
-                       [x + delta, y + (distance - delta)],
-                       [x + delta, y - (distance - delta)],
-                       [x - delta, y + (distance - delta)],
-                       [x - delta, y - (distance - delta)],
-                     ]
-                   end
-                   .flatten(1)
-                   .uniq
-    end
+                 .collect { |x, y, distance| all_coordinates_at_distance_from x, y, distance }
 
     if verbose
       puts 'Diamonds'
@@ -151,16 +140,43 @@ class Graph
     result
   end
 
-  def all_nodes_within_distance_from(node, max_distance)
+  def all_nodes_within_distance_from(node, distance)
     result = Set[node]
-    distance = 0
 
-    while distance < max_distance
+    distance.times do
       result.merge(result.map { |node| graph[node] }.flatten)
-      distance += 1
     end
 
     result
+  end
+
+  def all_nodes_at_distance_from(node, distance)
+    result = Set[node]
+    all_seen_so_far = Set[node]
+
+    distance.times do |i|
+      result = result
+                 .map { |node| graph[node].reject { |other| all_seen_so_far.include? other } }
+                 .flatten
+                 .to_set
+      all_seen_so_far.merge(result)
+    end
+
+    result
+  end
+
+  def all_coordinates_at_distance_from(x, y, distance)
+    (0..distance)
+      .collect do |delta|
+        [
+          [x + delta, y + (distance - delta)],
+          [x + delta, y - (distance - delta)],
+          [x - delta, y + (distance - delta)],
+          [x - delta, y - (distance - delta)],
+        ]
+      end
+      .flatten(1)
+      .uniq
   end
 
   def to_s

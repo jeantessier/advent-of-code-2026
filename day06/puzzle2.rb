@@ -5,67 +5,63 @@
 require './graph'
 
 # lines = readlines
-# lines = File.readlines('sample.txt', chomp: true)
-# ANCHORS = {
-#   1 => [11, 20],
-#   2 => [10, 22],
-#   3 => [12, 20],
-# }
-# TARGET = 7
-# ANSWER = [12, 22] # (in 41 ms)
-lines = File.readlines('input.txt', chomp: true)
+lines = File.readlines('sample.txt', chomp: true)
 ANCHORS = {
-  1 => [47, 30],
-  2 => [29, 59],
-  3 => [56, 35],
+  1 => [11, 20],
+  2 => [10, 22],
+  3 => [12, 20],
 }
-TARGET = 2026
-ANSWER = [0, 0] # (in ? ms)
+TARGET = 7
+ANSWER = [12, 22] # (in 56 ms)
+# lines = File.readlines('input.txt', chomp: true)
+# ANCHORS = {
+#   1 => [47, 30],
+#   2 => [29, 59],
+#   3 => [56, 35],
+# }
+# TARGET = 2026
+# ANSWER = [41, 52] # (in 258 ms)
 
 graph = Graph.new lines
 
-puts "Graph (#{graph.size})"
-puts '-----'
-puts graph
+center = graph.centers.first
+
+puts 'Center'
+puts '------'
+puts "#{center} (#{graph.distance(center, TARGET)} from target)"
 puts
 
-puts "Corners (#{graph.corners.size})"
+puts "Anchors (#{ANCHORS.size})"
 puts '-------'
-puts graph.corners.sort
+ANCHORS.sort.each do |anchor, coord|
+  puts "#{anchor} (#{graph.distance(anchor, TARGET)} from target, #{graph.distance(anchor, center)} from center) --> (#{coord.join(', ')})"
+end
 puts
 
-corner_distances = graph.corners
-                        .combination(2)
-                        .map { |pair| graph.distance *pair }
+corner_candidates = graph.corners.reduce({}) do |acc, corner|
+  acc[corner] = graph.triangulate(ANCHORS, corner)
+  acc
+end
 
-side_length = corner_distances.min
+all_candidates = corner_candidates.values.flatten(1)
+adjacent_corners_distance = graph.corner_distances.min
 
-puts 'Corner Distances'
-puts '----------------'
-puts "all: #{corner_distances.sort.join(', ')}"
-puts "side length: #{side_length}"
-puts
+corners = corner_candidates.reduce({}) do |acc, (corner, coordinates)|
+  acc[corner] = coordinates.find do |point|
+    all_candidates.any? { |other| point.first == other.first && (point.last - other.last).abs == adjacent_corners_distance } &&
+      all_candidates.any? { |other| point.last == other.last && (point.first - other.first).abs == adjacent_corners_distance }
+  end
+  acc
+end
 
-corner_coordinates = graph.corners.map { |corner| graph.triangulate(ANCHORS, corner) }
-
-puts "Corner Coordinates (#{corner_coordinates.size})"
-puts '------------------'
-corner_coordinates.each { |points| puts "#{points.map { |point| "(#{point.join(', ')})" }.join(' ') } [#{points.size}]" }
-puts
-
-puts "Centers (#{graph.centers.size})"
+puts "Corners (#{corner_candidates.size})"
 puts '-------'
-puts graph.centers.sort
+corners.sort.each do |corner, coord|
+  puts "#{corner} (#{graph.distance(corner, TARGET)} from target, #{graph.distance(corner, center)} from center) --> (#{coord.join(', ')})"
+end
 puts
 
-center_coordinates = graph.centers.map { |center| graph.triangulate(ANCHORS, center) }
-
-puts "Center Coordinates (#{center_coordinates.size})"
-puts '------------------'
-center_coordinates.each { |points| puts "#{points.map { |point| "(#{point.join(', ')})" }.join(' ') } [#{points.size}]" }
-puts
-
-target_coordinates = graph.triangulate(ANCHORS, TARGET)
+target_coordinates = graph.triangulate(corners, TARGET)
 
 puts "Target Coordinates (#{target_coordinates.size})"
 puts '------------------'
