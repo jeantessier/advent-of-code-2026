@@ -8,4 +8,11 @@ needed.
 
 ## Puzzle 2
 
+I couldn't find a rule for `X` in my engine, so I assumed it would be some
+out-of-the-box thinking problem.  I wasted a lot of time trying to get all known
+coordinates and see if they might print a big X.
 
+After looking for clues on Reddit, it turned out there was a rule for `X` after
+all.  I just wasn't parsing it properly.  It turns out there are a lot of cases
+that I ignored and that didn't impact solving for `SHOVEL`.  The engine from
+Puzzle 1 won't cut it.  I must go back to the drawing board.
