@@ -16,3 +16,8 @@ After looking for clues on Reddit, it turned out there was a rule for `X` after
 all.  I just wasn't parsing it properly.  It turns out there are a lot of cases
 that I ignored and that didn't impact solving for `SHOVEL`.  The engine from
 Puzzle 1 won't cut it.  I must go back to the drawing board.
+
+Some locations can participate in multiple instructions.  Only some of these
+might be needed to resolve a query.  All we need is for one of them to yield a
+value.  It reminds me of how lightning strikes start with feelers, looking for
+a path.  The first path that connects gets the full discharge.
