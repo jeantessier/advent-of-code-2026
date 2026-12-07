@@ -100,6 +100,19 @@ Because I'm using Manhattan distance on a grid, the sets of coordinates make a
 diamond figure instead of a circle.  It is possible for edges of the diamonds to
 overlap, generating a segment intersection instead of a single point.
 
-My initial solution worked for the sample, but failed with the real input.  The
-intersection is a segment, but I suspect most of it is outside the bounds of the
-graph.
+I spent all day trying to figure out how to triangulate with the information I
+had.  A
+[comment on Reddit](https://www.reddit.com/r/adventofcode/comments/1ye3a9u/2026_day_06_part_2_this_one_was_so_hard_i_had_to/#lightbox)
+pointed me to [Desmos](https://www.desmos.com/), which was very useful to draw
+various points, segments, diamond figures, etc.
+
+My initial solution tried to triangulate the target node `2026` from the three
+known nodes `1`, `2`, `3`.  It worked for the sample, but failed with the real
+input where the areas touch edge on, creating a segment for the intersection.
+
+I tried to triangulate the corners based on nodes `1`, `2`, `3` and got a
+segment for each one again.  But there was only one set of coordinates that
+would match the size of the graph.  Once I had the coordinates of the corners,
+I was able to triangulate node `2026` from them.
+
+I finished with 90 minutes to spare before the next day.
