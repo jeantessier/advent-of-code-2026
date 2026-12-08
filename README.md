@@ -34,7 +34,7 @@ single script that operates on an input text file and writes to stdout.
 | 11 |  |  |  |  |  |  |  |
 | 10 |  |  |  |  |  |  |  |
 | 9 |  |  |  |  |  |  |  |
-| [8](day08) |  |  |  |  |  |  |  |
+| [8](day08) | String manipulations to produce passwords |  | 00:18:52 |  |  | 54 ms |  |
 | [7](day07) | Compute position from arcane instructions |  | 00:46:27 |  |  | 50 ms |  |
 | [6](day06) | Find center node and target node in a connected graph |  | 01:19:33 | 22:29:48 |  | 207 ms | 258 ms |
 | [5](day05) | How many numbers can I generate by pressing buttons |  | 01:37:41 | 04:35:25 |  | 58 ms | 363 ms |
