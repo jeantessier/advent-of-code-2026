@@ -17,7 +17,7 @@ class Rule
 
     result = @lambda.call(*dependencies)
 
-    puts "   --> #{rule} --> #{dependencies.join(', ')} --> #{result}"
+    puts "   --> [#{name}] #{rule} --> #{dependencies.join(', ')} --> #{result}"
 
     result
   end

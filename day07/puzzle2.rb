@@ -22,6 +22,28 @@ until engine.resolvable_rules.empty?
   engine.resolve
 end
 
+def track(engine, name, path = [], cache = {})
+  if cache[name] || engine[name]
+    puts "#{"  " * path.size}[#{name}] *** Cache Hit ***"
+    return
+  end
+  raise "Recursion!!!  #{path.join(' ')} #{name}" if path.include?(name)
+
+  engine
+    .rules
+    .select { |rule| rule.name == name }
+    .select { |rule| (rule.dependency_names & path).empty? }
+    .each do |rule|
+    puts "#{"  " * path.size}[#{name}] #{rule.rule} --> #{rule.dependency_names} #{rule.resolvable? ? 'O' : 'X'}"
+    rule.dependency_names.each { |dependency| track(engine, dependency, path + [name], cache) }
+    cache[name] = true
+  end
+end
+
+track engine, :X
+
+puts
+
 answer = engine[:X]
 
 puts "Expected #{ANSWER} and was #{answer}"
