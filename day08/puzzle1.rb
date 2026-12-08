@@ -3,10 +3,10 @@
 # Login to https://adventofcode.com/2026/day/8/input to download 'input.txt'.
 
 # lines = readlines
-# lines = File.readlines('sample.txt', chomp: true)
-# ANSWER = 'dceacbed' # (in 52 ms)
-lines = File.readlines('input.txt', chomp: true)
-ANSWER = 'swnsfqwnmbfqwrwn' # (in 54 ms)
+lines = File.readlines('sample.txt', chomp: true)
+ANSWER = 'dceacbed' # (in 52 ms)
+# lines = File.readlines('input.txt', chomp: true)
+# ANSWER = 'swnsfqwnmbfqwrwn' # (in 54 ms)
 
 seed = lines[0].split(/: /).last
 start = lines[1].split(/: /).last.to_i
