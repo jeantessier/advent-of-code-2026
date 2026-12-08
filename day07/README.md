@@ -21,3 +21,16 @@ Some locations can participate in multiple instructions.  Only some of these
 might be needed to resolve a query.  All we need is for one of them to yield a
 value.  It reminds me of how lightning strikes start with feelers, looking for
 a path.  The first path that connects gets the full discharge.
+
+I simplified the handling of rules and I tried to repeatedly resolve names based
+on newly available dependencies.  In spite of this, there are a lot of
+instructions that remain unreachable, no matter what I try.
+
+This
+[comment on Reddit](https://www.reddit.com/r/adventofcode/comments/1yfi195/day_7_part_2_imposter_syndrome/)
+talks of Gaussian elimination.  I am not familiar at all with that branch of
+mathematics.  It solves systems of equations after you put them in a matrix.  At
+this point, I don't know how to translate the problem into a set of equations,
+and I wouldn't know how to then translate the equations into a matrix.
+
+I'm throwing in the towel after 25 hours.
