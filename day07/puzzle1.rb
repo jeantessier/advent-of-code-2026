@@ -13,6 +13,15 @@ ANSWER = Point.new 10185, 13797 # (in 50 ms)
 
 engine = Engine.new lines
 
+until engine.resolvable_rules.empty?
+  puts "*** #{engine.unresolved_rules.size} unresolved rules"
+  puts "*** #{engine.resolvable_rules.size} resolvable rules: #{engine.resolvable_rules.size == 1 ? engine.resolvable_rules.first.rule : engine.resolvable_rules.map(&:name).join(' ')}"
+  puts "*** #{engine.resolved_requirements.size} / #{engine.unresolved_rules_requirements.size} requirements"
+  puts
+
+  engine.resolve
+end
+
 answer = engine[:SHOVEL]
 
 puts "Expected #{ANSWER} and was #{answer}"

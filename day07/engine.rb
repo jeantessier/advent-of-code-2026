@@ -1,7 +1,8 @@
 require './point'
+require './rule'
 
 class Engine
-  attr_reader :cache, :explicit_rules, :implicit_rules
+  attr_reader :cache, :rules
 
   COORD_REGEX = /(?<name>\w+) is at (?<x>\d+),(?<y>\d+)/
   MOVE_REGEX = /(?<name>\w+) is (?<x>[+-]\d+),(?<y>[+-]\d+) from (?<other>\w+)/
@@ -9,45 +10,62 @@ class Engine
 
   def initialize(lines)
     @cache = {}
-    @explicit_rules = {}
-    @implicit_rules = Hash.new { |h, k| h[k] = Array.new }
+    @rules = Hash.new { |h, k| h[k] = Array.new }
 
     lines.each do |line|
       case
       when match = line.match(COORD_REGEX)
-        @cache[match[:name].to_sym] = Point.new(match[:x].to_i, match[:y].to_i)
-      when match = line.match(MOVE_REGEX) then
-        @explicit_rules[match[:name].to_sym] = -> { self[match[:other].to_sym] + Point.new(match[:x].to_i, match[:y].to_i) }
-        @implicit_rules[match[:other].to_sym] << -> { self[match[:name].to_sym] - Point.new(match[:x].to_i, match[:y].to_i) }
-      when match = line.match(BETWEEN_REGEX) then
-        @explicit_rules[match[:name].to_sym] = -> { (self[match[:loc1].to_sym] + self[match[:loc2].to_sym]) / 2 }
-        @implicit_rules[match[:loc1].to_sym] << -> { (self[match[:name].to_sym] * 2) - self[match[:loc2].to_sym] }
-        @implicit_rules[match[:loc2].to_sym] << -> { (self[match[:name].to_sym] * 2) - self[match[:loc1].to_sym] }
+        name = match[:name].to_sym
+        coord = Point.new(match[:x].to_i, match[:y].to_i)
+
+        @cache[name] = coord
+      when match = line.match(MOVE_REGEX)
+        name = match[:name].to_sym
+        coord = Point.new(match[:x].to_i, match[:y].to_i)
+        other = match[:other].to_sym
+
+        @rules[name] << Rule.new(name, line, @cache, [other], -> point { point + coord })
+        @rules[other] << Rule.new(other, line, @cache, [name], -> point { point - coord })
+      when match = line.match(BETWEEN_REGEX)
+        name = match[:name].to_sym
+        loc1 = match[:loc1].to_sym
+        loc2 = match[:loc2].to_sym
+
+        @rules[name] << Rule.new(name, line, @cache, [loc1, loc2], -> loc1, loc2 { (loc1 + loc2) / 2 })
+        @rules[loc1] << Rule.new(loc1, line, @cache, [name, loc2], -> point, loc2 { (point * 2) - loc2 })
+        @rules[loc2] << Rule.new(loc2, line, @cache, [name, loc1], -> point, loc1 { (point * 2) - loc1 })
+      else
+        raise "Unknown instruction: #{line}"
       end
     end
   end
 
-  def [](key)
-    puts "*** looking up #{key} ***"
-    $stdin.gets
-    @cache[key.to_sym] ||= begin
-      puts "   *** cache fault! *** explicit: #{@explicit_rules[key.to_sym]}, implicit: #{@implicit_rules[key.to_sym]} ***"
-      @explicit_rules[key.to_sym]&.call || @implicit_rules[key.to_sym].collect { |rule| rule.call }.compact
-    end
-  rescue => e
-    puts "Failed to lookup #{key}: #{e}"
-    return nil
+  def unresolved_rules = @rules.reject { |name, _| @cache[name] }.values.flatten
+  def unresolved_rules_requirements = unresolved_rules.map(&:dependency_names).flatten.uniq
+  def resolved_requirements = unresolved_rules_requirements & @cache.keys
+  def resolvable_rules = unresolved_rules.select(&:resolvable?)
+
+  def resolve
+    @rules
+      .reject { |name, _| @cache[name] }
+      .select do |name, rules|
+        # puts ">>  #{name} -- #{rules.map(&:dependency_names).flatten.uniq.sort.map { |dependency| "#{dependency}:#{@cache[dependency] ? 'O' : 'X'}" }.join(', ')}" # if name == :X
+        rules.any?(&:resolvable?)
+      end
+      .each do |name, rules|
+#         puts ">>> #{name} -- #{rules.size} potentially resolvable names #{rules.map(&:name).sort.join(" ")}"
+
+        values = rules
+                   .select(&:resolvable?)
+                   .tap { |rules|  }
+                   .collect(&:execute)
+                   .compact
+
+        @cache[name] = values.first unless values.empty?
+      end
   end
 
-  def keys
-    @cache.keys.concat(@rules.keys).uniq
-  end
-
-  def values
-    @values ||= keys.collect { |key| self[key] }.compact
-  end
-
-  def size
-    keys.size
-  end
+  def [](key) = @cache[key.to_sym]
+  def keys = @cache.keys.concat(@rules.keys).uniq
+  def size = keys.size
 end
