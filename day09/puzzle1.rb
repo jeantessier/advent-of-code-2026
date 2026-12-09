@@ -3,14 +3,37 @@
 # Login to https://adventofcode.com/2026/day/9/input to download 'input.txt'.
 
 # lines = readlines
-lines = File.readlines('sample1_1.txt', chomp: true)
-ANSWER = 290_521 # (in 52 ms)
-# lines = File.readlines('sample1_2.txt', chomp: true)
-# ANSWER = 50_104 # (in 53 ms)
-# lines = File.readlines('sample1_3.txt', chomp: true)
-# ANSWER = 1_853_455 # (in 52 ms)
+lines = File.readlines('sample1.txt', chomp: true)
+ANSWER = 290_521 # (in 62 ms)
+# lines = File.readlines('sample2.txt', chomp: true)
+# ANSWER = 50_104 # (in 58 ms)
+# lines = File.readlines('sample3.txt', chomp: true)
+# ANSWER = 1_853_455 # (in 62 ms)
 # lines = File.readlines('input.txt', chomp: true)
-# ANSWER = 8_071_106_047 # (in 298 ms)
+# ANSWER = 8_071_106_047 # (in 295 ms)
+
+TOP_LEFT = '┘'
+TOP_BOTTOM = '│'
+TOP_RIGHT = '└'
+
+LEFT_RIGHT = '─'
+LEFT_BOTTOM = '┐'
+
+BOTTOM_RIGHT = '┌'
+
+BROKEN = ' '
+OBSTRUCTION = '▒'
+
+CHARACTER_MAP = {
+  '|' => TOP_BOTTOM,
+  '-' => LEFT_RIGHT,
+  'F' => BOTTOM_RIGHT,
+  '7' => LEFT_BOTTOM,
+  'L' => TOP_RIGHT,
+  'J' => TOP_LEFT,
+  '#' => OBSTRUCTION,
+  '.' => BROKEN,
+}
 
 # Renders the map (on *STDOUT* by default)
 def print_map(map, out = $stdout)
@@ -19,42 +42,46 @@ def print_map(map, out = $stdout)
   end
 end
 
-map = lines.map(&:chars)
+map = lines.map do |row|
+  row.chars.map do |cell|
+    CHARACTER_MAP[cell]
+  end
+end
 
 puts 'Map'
 puts '---'
 print_map(map)
 puts
 
-COMPONENTS = {
-  '|' => 2,
-  '-' => 3,
-  'F' => 5,
-  '7' => 7,
-  'L' => 11,
-  'J' => 13,
-}
-COMPONENTS.default = 0
-
-TOP_CONNECTORS = ['7', '|', 'F']
-LEFT_CONNECTORS = ['F', '-', 'L']
-BOTTOM_CONNECTORS = ['J', '|', 'L']
-RIGHT_CONNECTORS = ['J', '-', '7']
+TOP_CONNECTORS = [LEFT_BOTTOM, TOP_BOTTOM, BOTTOM_RIGHT]
+LEFT_CONNECTORS = [BOTTOM_RIGHT, LEFT_RIGHT, TOP_RIGHT]
+BOTTOM_CONNECTORS = [TOP_LEFT, TOP_BOTTOM, TOP_RIGHT]
+RIGHT_CONNECTORS = [TOP_LEFT, LEFT_RIGHT, LEFT_BOTTOM]
 
 def connects_to_top?(map, x, y) = (y-1) >= 0 && TOP_CONNECTORS.include?(map[y-1][x])
 def connects_to_left?(map, x, y) = (x-1) >= 0 && LEFT_CONNECTORS.include?(map[y][x-1])
 def connects_to_bottom?(map, x, y) = (y+1) < map.size && BOTTOM_CONNECTORS.include?(map[y+1][x])
 def connects_to_right?(map, x, y) = (x+1) < map[x].size && RIGHT_CONNECTORS.include?(map[y][x+1])
 
-def can_connect_to_top?(map, x, y) = (y-1) >= 0 && (['.'] + TOP_CONNECTORS).include?(map[y-1][x])
-def can_connect_to_left?(map, x, y) = (x-1) >= 0 && (['.'] + LEFT_CONNECTORS).include?(map[y][x-1])
-def can_connect_to_bottom?(map, x, y) = (y+1) < map.size && (['.'] + BOTTOM_CONNECTORS).include?(map[y+1][x])
-def can_connect_to_right?(map, x, y) = (x+1) < map[x].size && (['.'] + RIGHT_CONNECTORS).include?(map[y][x+1])
+def can_connect_to_top?(map, x, y) = (y-1) >= 0 && ([BROKEN] + TOP_CONNECTORS).include?(map[y-1][x])
+def can_connect_to_left?(map, x, y) = (x-1) >= 0 && ([BROKEN] + LEFT_CONNECTORS).include?(map[y][x-1])
+def can_connect_to_bottom?(map, x, y) = (y+1) < map.size && ([BROKEN] + BOTTOM_CONNECTORS).include?(map[y+1][x])
+def can_connect_to_right?(map, x, y) = (x+1) < map[x].size && ([BROKEN] + RIGHT_CONNECTORS).include?(map[y][x+1])
+
+COMPONENT_TO_MILLIS = {
+  TOP_BOTTOM => 2,
+  LEFT_RIGHT => 3,
+  BOTTOM_RIGHT => 5,
+  LEFT_BOTTOM => 7,
+  TOP_RIGHT => 11,
+  TOP_LEFT => 13,
+}
+COMPONENT_TO_MILLIS.default = 0
 
 def milliseconds_to_build(map)
   map.map.with_index do |row, y|
     row.map.with_index do |cell, x|
-      COMPONENTS[cell] * (1 + (x * 1_000) + y)
+      COMPONENT_TO_MILLIS[cell] * (1 + (x * 1_000) + y)
     end
   end
   .flatten
@@ -68,7 +95,7 @@ while has_changed
 
   map.each.with_index do |row, y|
     row.each.with_index do |cell, x|
-      next unless cell == '.'
+      next unless cell == BROKEN
 
       connects = [
         connects_to_top?(map, x, y),
@@ -79,26 +106,23 @@ while has_changed
 
       if connects.select { it }.size == 2
         if connects_to_top?(map, x, y)
-          map[y][x] = 'L' if connects_to_right?(map, x, y)
-          map[y][x] = '|' if connects_to_bottom?(map, x, y)
-          map[y][x] = 'J' if connects_to_left?(map, x, y)
+          map[y][x] = TOP_RIGHT if connects_to_right?(map, x, y)
+          map[y][x] = TOP_BOTTOM if connects_to_bottom?(map, x, y)
+          map[y][x] = TOP_LEFT if connects_to_left?(map, x, y)
         elsif connects_to_left?(map, x, y)
-          map[y][x] = 'J' if connects_to_top?(map, x, y)
-          map[y][x] = '-' if connects_to_right?(map, x, y)
-          map[y][x] = '7' if connects_to_bottom?(map, x, y)
+          map[y][x] = TOP_LEFT if connects_to_top?(map, x, y)
+          map[y][x] = LEFT_RIGHT if connects_to_right?(map, x, y)
+          map[y][x] = LEFT_BOTTOM if connects_to_bottom?(map, x, y)
         elsif connects_to_bottom?(map, x, y)
-          map[y][x] = 'F' if connects_to_right?(map, x, y)
-          map[y][x] = '|' if connects_to_top?(map, x, y)
-          map[y][x] = '7' if connects_to_left?(map, x, y)
+          map[y][x] = BOTTOM_RIGHT if connects_to_right?(map, x, y)
+          map[y][x] = TOP_BOTTOM if connects_to_top?(map, x, y)
+          map[y][x] = LEFT_BOTTOM if connects_to_left?(map, x, y)
         elsif connects_to_right?(map, x, y)
-          map[y][x] = 'L' if connects_to_top?(map, x, y)
-          map[y][x] = '-' if connects_to_left?(map, x, y)
-          map[y][x] = 'F' if connects_to_bottom?(map, x, y)
+          map[y][x] = TOP_RIGHT if connects_to_top?(map, x, y)
+          map[y][x] = LEFT_RIGHT if connects_to_left?(map, x, y)
+          map[y][x] = BOTTOM_RIGHT if connects_to_bottom?(map, x, y)
         end
       end
-
-      old_cell = cell
-      new_cell = map[y][x]
 
       can_connect = [
         can_connect_to_top?(map, x, y),
@@ -107,23 +131,23 @@ while has_changed
         can_connect_to_right?(map, x, y),
       ]
 
-      if old_cell == new_cell && can_connect.select { it }.size == 2
+      if map[y][x] == BROKEN && can_connect.select { it }.size == 2
         if can_connect_to_top?(map, x, y)
-          map[y][x] = 'L' if can_connect_to_right?(map, x, y)
-          map[y][x] = '|' if can_connect_to_bottom?(map, x, y)
-          map[y][x] = 'J' if can_connect_to_left?(map, x, y)
+          map[y][x] = TOP_RIGHT if can_connect_to_right?(map, x, y)
+          map[y][x] = TOP_BOTTOM if can_connect_to_bottom?(map, x, y)
+          map[y][x] = TOP_LEFT if can_connect_to_left?(map, x, y)
         elsif can_connect_to_left?(map, x, y)
-          map[y][x] = 'J' if can_connect_to_top?(map, x, y)
-          map[y][x] = '-' if can_connect_to_right?(map, x, y)
-          map[y][x] = '7' if can_connect_to_bottom?(map, x, y)
+          map[y][x] = TOP_LEFT if can_connect_to_top?(map, x, y)
+          map[y][x] = LEFT_RIGHT if can_connect_to_right?(map, x, y)
+          map[y][x] = LEFT_BOTTOM if can_connect_to_bottom?(map, x, y)
         elsif can_connect_to_bottom?(map, x, y)
-          map[y][x] = 'F' if can_connect_to_right?(map, x, y)
-          map[y][x] = '|' if can_connect_to_top?(map, x, y)
-          map[y][x] = '7' if can_connect_to_left?(map, x, y)
+          map[y][x] = BOTTOM_RIGHT if can_connect_to_right?(map, x, y)
+          map[y][x] = TOP_BOTTOM if can_connect_to_top?(map, x, y)
+          map[y][x] = LEFT_BOTTOM if can_connect_to_left?(map, x, y)
         elsif can_connect_to_right?(map, x, y)
-          map[y][x] = 'L' if can_connect_to_top?(map, x, y)
-          map[y][x] = '-' if can_connect_to_left?(map, x, y)
-          map[y][x] = 'F' if can_connect_to_bottom?(map, x, y)
+          map[y][x] = TOP_RIGHT if can_connect_to_top?(map, x, y)
+          map[y][x] = LEFT_RIGHT if can_connect_to_left?(map, x, y)
+          map[y][x] = BOTTOM_RIGHT if can_connect_to_bottom?(map, x, y)
         end
       end
 
