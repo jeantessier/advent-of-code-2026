@@ -7,11 +7,11 @@ require './trace'
 
 # lines = readlines
 # lines = File.readlines('sample1.txt', chomp: true)
-# ANSWER = 662_985 # (in 82 ms)
+# ANSWER = 662_985 # (in 80 ms)
 # lines = File.readlines('sample2.txt', chomp: true)
 # ANSWER = 50_104 # (in 74 ms)
 # lines = File.readlines('sample3.txt', chomp: true)
-# ANSWER = 2_663_193 # (in 4,982 ms)
+# ANSWER = 2_663_193 # (in 3,182 ms)
 lines = File.readlines('input.txt', chomp: true)
 ANSWER = -1 # (in ? ms)
 
@@ -153,6 +153,31 @@ puts "Number of permutations: #{num_broken.reduce(&:*) || 1}"
 puts "Versus: #{6 ** num_broken.size}"
 puts
 
+def follow_segment(map, origin, segment_start, coord, segment = [])
+  return nil unless coord
+
+  # puts "#{'> ' * segment.size}follow_segment #{origin} | #{segment_start} -- #{coord} \"#{coord.tile}\" segment: #{segment.join(' ')}"
+
+  segment_so_far = segment + [coord]
+
+  return nil if coord == segment_start
+  return nil if coord == segment[-2]
+  return segment_so_far if !segment.empty? && (coord == origin)
+  return nil if segment.include?(coord)
+
+  case coord.tile
+  when Trace::TOP_LEFT then follow_segment(map, origin, segment_start, coord.up, segment_so_far) || follow_segment(map, origin, segment_start, coord.left, segment_so_far)
+  when Trace::TOP_BOTTOM then follow_segment(map, origin, segment_start, coord.up, segment_so_far) || follow_segment(map, origin, segment_start, coord.down, segment_so_far)
+  when Trace::TOP_RIGHT then follow_segment(map, origin, segment_start, coord.up, segment_so_far) || follow_segment(map, origin, segment_start, coord.right, segment_so_far)
+  when Trace::LEFT_BOTTOM then follow_segment(map, origin, segment_start, coord.left, segment_so_far) || follow_segment(map, origin, segment_start, coord.down, segment_so_far)
+  when Trace::LEFT_RIGHT then follow_segment(map, origin, segment_start, coord.left, segment_so_far) || follow_segment(map, origin, segment_start, coord.right, segment_so_far)
+  when Trace::BOTTOM_RIGHT then follow_segment(map, origin, segment_start, coord.down, segment_so_far) || follow_segment(map, origin, segment_start, coord.right, segment_so_far)
+  when Trace::BROKEN then segment_so_far
+  else
+    raise "Problem at #{coord}"
+  end
+end
+
 def find_circuit(map, coord, target_length, path = [])
   return false unless coord
 
@@ -165,14 +190,7 @@ def find_circuit(map, coord, target_length, path = [])
   trace = Trace.new(coord)
   path_so_far = path + [coord]
 
-  case coord.tile
-  when Trace::TOP_LEFT then find_circuit(map, coord.up, target_length, path_so_far) || find_circuit(map, coord.left, target_length, path_so_far)
-  when Trace::TOP_BOTTOM then find_circuit(map, coord.up, target_length, path_so_far) || find_circuit(map, coord.down, target_length, path_so_far)
-  when Trace::TOP_RIGHT then find_circuit(map, coord.up, target_length, path_so_far) || find_circuit(map, coord.right, target_length, path_so_far)
-  when Trace::LEFT_BOTTOM then find_circuit(map, coord.left, target_length, path_so_far) || find_circuit(map, coord.down, target_length, path_so_far)
-  when Trace::LEFT_RIGHT then find_circuit(map, coord.left, target_length, path_so_far) || find_circuit(map, coord.right, target_length, path_so_far)
-  when Trace::BOTTOM_RIGHT then find_circuit(map, coord.down, target_length, path_so_far) || find_circuit(map, coord.right, target_length, path_so_far)
-  when Trace::BROKEN
+  if coord.tile == Trace::BROKEN
     if path.last == coord.up
       if trace.can_connect_to_left? && find_circuit(map, coord.left, target_length, path_so_far)
         coord.tile = Trace::TOP_LEFT
@@ -232,14 +250,20 @@ def find_circuit(map, coord, target_length, path = [])
       raise "Broken at #{coord}"
     end
   else
-    puts 'Broken Map'
-    puts '----------'
-    print_map map, path_so_far
-    raise "Broken at #{coord}"
+    segment = follow_segment(map, path_so_far.first, path.last, coord)
+    jump_to = segment.pop
+    # puts "#{'  ' * (path.size + segment.size)}#{'*' * segment.size}Jumping to #{jump_to}"
+    # print_map map, path + segment
+    find_circuit(map, jump_to, target_length, path + segment)
   end
 end
 
-find_circuit(map, Coord.new(map, 0, 0), num_cells - num_obstructions)
+puts 'Finding circuit'
+puts '---------------'
+
+find_circuit(map, Coord.for(map, 0, 0), num_cells - num_obstructions)
+
+puts
 
 puts 'Solved Circuit'
 puts '--------------'
