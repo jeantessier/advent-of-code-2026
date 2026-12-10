@@ -1,5 +1,6 @@
 #!/usr/bin/env ruby
 
+require './coord'
 require './trace'
 
 # Login to https://adventofcode.com/2026/day/9/input to download 'input.txt'.
