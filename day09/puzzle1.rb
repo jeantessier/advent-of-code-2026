@@ -53,50 +53,51 @@ while has_changed
     row.each.with_index do |cell, y|
       next unless cell == Trace::BROKEN
 
-      trace = Trace.new(Coord.for(map, x, y))
+      coord = Coord.for(map, x, y)
+      trace = Trace.new(coord)
 
       if trace.connection_number == 2
         if trace.connected_to_top?
-          map[x][y] = Trace::TOP_RIGHT if trace.connected_to_right?
-          map[x][y] = Trace::TOP_BOTTOM if trace.connected_to_bottom?
-          map[x][y] = Trace::TOP_LEFT if trace.connected_to_left?
+          coord.tile = Trace::TOP_RIGHT if trace.connected_to_right?
+          coord.tile = Trace::TOP_BOTTOM if trace.connected_to_bottom?
+          coord.tile = Trace::TOP_LEFT if trace.connected_to_left?
         elsif trace.connected_to_left?
-          map[x][y] = Trace::TOP_LEFT if trace.connected_to_top?
-          map[x][y] = Trace::LEFT_RIGHT if trace.connected_to_right?
-          map[x][y] = Trace::LEFT_BOTTOM if trace.connected_to_bottom?
+          coord.tile = Trace::TOP_LEFT if trace.connected_to_top?
+          coord.tile = Trace::LEFT_RIGHT if trace.connected_to_right?
+          coord.tile = Trace::LEFT_BOTTOM if trace.connected_to_bottom?
         elsif trace.connected_to_bottom?
-          map[x][y] = Trace::BOTTOM_RIGHT if trace.connected_to_right?
-          map[x][y] = Trace::TOP_BOTTOM if trace.connected_to_top?
-          map[x][y] = Trace::LEFT_BOTTOM if trace.connected_to_left?
+          coord.tile = Trace::BOTTOM_RIGHT if trace.connected_to_right?
+          coord.tile = Trace::TOP_BOTTOM if trace.connected_to_top?
+          coord.tile = Trace::LEFT_BOTTOM if trace.connected_to_left?
         elsif trace.connected_to_right?
-          map[x][y] = Trace::TOP_RIGHT if trace.connected_to_top?
-          map[x][y] = Trace::LEFT_RIGHT if trace.connected_to_left?
-          map[x][y] = Trace::BOTTOM_RIGHT if trace.connected_to_bottom?
+          coord.tile = Trace::TOP_RIGHT if trace.connected_to_top?
+          coord.tile = Trace::LEFT_RIGHT if trace.connected_to_left?
+          coord.tile = Trace::BOTTOM_RIGHT if trace.connected_to_bottom?
         end
       end
 
-      if map[x][y] == Trace::BROKEN && trace.connection_potential == 2
+      if coord.tile == Trace::BROKEN && trace.connection_potential == 2
         if trace.can_connect_to_top?
-          map[x][y] = Trace::TOP_RIGHT if trace.can_connect_to_right?
-          map[x][y] = Trace::TOP_BOTTOM if trace.can_connect_to_bottom?
-          map[x][y] = Trace::TOP_LEFT if trace.can_connect_to_left?
+          coord.tile = Trace::TOP_RIGHT if trace.can_connect_to_right?
+          coord.tile = Trace::TOP_BOTTOM if trace.can_connect_to_bottom?
+          coord.tile = Trace::TOP_LEFT if trace.can_connect_to_left?
         elsif trace.can_connect_to_left?
-          map[x][y] = Trace::TOP_LEFT if trace.can_connect_to_top?
-          map[x][y] = Trace::LEFT_RIGHT if trace.can_connect_to_right?
-          map[x][y] = Trace::LEFT_BOTTOM if trace.can_connect_to_bottom?
+          coord.tile = Trace::TOP_LEFT if trace.can_connect_to_top?
+          coord.tile = Trace::LEFT_RIGHT if trace.can_connect_to_right?
+          coord.tile = Trace::LEFT_BOTTOM if trace.can_connect_to_bottom?
         elsif trace.can_connect_to_bottom?
-          map[x][y] = Trace::BOTTOM_RIGHT if trace.can_connect_to_right?
-          map[x][y] = Trace::TOP_BOTTOM if trace.can_connect_to_top?
-          map[x][y] = Trace::LEFT_BOTTOM if trace.can_connect_to_left?
+          coord.tile = Trace::BOTTOM_RIGHT if trace.can_connect_to_right?
+          coord.tile = Trace::TOP_BOTTOM if trace.can_connect_to_top?
+          coord.tile = Trace::LEFT_BOTTOM if trace.can_connect_to_left?
         elsif trace.can_connect_to_right?
-          map[x][y] = Trace::TOP_RIGHT if trace.can_connect_to_top?
-          map[x][y] = Trace::LEFT_RIGHT if trace.can_connect_to_left?
-          map[x][y] = Trace::BOTTOM_RIGHT if trace.can_connect_to_bottom?
+          coord.tile = Trace::TOP_RIGHT if trace.can_connect_to_top?
+          coord.tile = Trace::LEFT_RIGHT if trace.can_connect_to_left?
+          coord.tile = Trace::BOTTOM_RIGHT if trace.can_connect_to_bottom?
         end
       end
 
       old_cell = cell
-      new_cell = map[x][y]
+      new_cell = coord.tile
 
       has_changed ||= old_cell != new_cell
     end
@@ -113,27 +114,13 @@ puts '---------'
 print_map(map)
 puts
 
-COMPONENT_TO_MILLIS = {
-  Trace::TOP_BOTTOM => 2,
-  Trace::LEFT_RIGHT => 3,
-  Trace::BOTTOM_RIGHT => 5,
-  Trace::LEFT_BOTTOM => 7,
-  Trace::TOP_RIGHT => 11,
-  Trace::TOP_LEFT => 13,
-}
-COMPONENT_TO_MILLIS.default = 0
-
-def milliseconds_to_build(map)
-  map.map.with_index do |row, x|
-    row
-      .map.with_index { |_, y| Trace.new(Coord.for(map, x, y)) }
-      .map(&:milliseconds_to_build)
-      .sum
-  end
-  .sum
+answer = map.map.with_index do |row, x|
+  row
+    .map.with_index { |_, y| Trace.new(Coord.for(map, x, y)) }
+    .map(&:milliseconds_to_build)
+    .sum
 end
-
-answer = milliseconds_to_build(map)
+.sum
 
 puts "Expected #{ANSWER} and was #{answer}"
 puts 'OK' if answer == ANSWER
