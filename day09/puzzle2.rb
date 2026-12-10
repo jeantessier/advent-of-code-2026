@@ -6,14 +6,14 @@ require './trace'
 # Login to https://adventofcode.com/2026/day/9/input to download 'input.txt'.
 
 # lines = readlines
-# lines = File.readlines('sample1.txt', chomp: true)
-# ANSWER = 662_985 # (in 42 ms)
+lines = File.readlines('sample1.txt', chomp: true)
+ANSWER = 662_985 # (in 55 ms)
 # lines = File.readlines('sample2.txt', chomp: true)
-# ANSWER = 50_104 # (in 40 ms)
+# ANSWER = 50_104 # (in 53 ms)
 # lines = File.readlines('sample3.txt', chomp: true)
-# ANSWER = 2_663_193 # (in 60 ms)
-lines = File.readlines('input.txt', chomp: true)
-ANSWER = -1 # (in ? ms)
+# ANSWER = 2_663_193 # (in 65 ms)
+# lines = File.readlines('input.txt', chomp: true)
+# ANSWER = 8727748322 # (in 2,561 ms)
 
 CHARACTER_MAP = {
   '|' => Trace::TOP_BOTTOM,
@@ -146,7 +146,7 @@ def collect_stats(map, broken_options)
   }
 end
 
-def print_stats(stats)
+def print_stats(stats, segments)
   puts 'Stats'
   puts '-----'
   puts "Number rows: #{stats[:rows]}"
@@ -156,19 +156,18 @@ def print_stats(stats)
   puts "Number of broken tiles: #{stats[:broken_options]} (#{stats[:broken_options].size})"
   puts "Number of permutations: #{stats[:permutations]}"
   puts "Maximum permutations: #{stats[:max_permutations]}"
+  puts "Number of segments: #{segments.size}"
   puts
 end
 
-def find_segment_remote_end(trace, path)
-  return trace if trace.broken?
+def find_segment_remote_end(from_trace, to_trace)
+  until to_trace.broken?
+    next_trace = to_trace.connectable_neighbors.find { |other| other != from_trace }
+    from_trace = to_trace
+    to_trace = next_trace
+  end
 
-  find_segment_remote_end(
-    trace
-      .connectable_neighbors
-      .select { |other| path.last != other }
-      .first,
-    path + [trace],
-    )
+  to_trace
 end
 
 def find_segments(map)
@@ -180,13 +179,13 @@ def find_segments(map)
     .select { |trace| trace.connection_number == 1 }
     .reduce([]) do |acc, trace|
     if trace.connected_to_top?
-      acc << [trace, find_segment_remote_end(trace.up, [trace])]
+      acc << [trace, find_segment_remote_end(trace, trace.up)]
     elsif trace.connected_to_left?
-      acc << [trace, find_segment_remote_end(trace.left, [trace])]
+      acc << [trace, find_segment_remote_end(trace, trace.left)]
     elsif trace.connected_to_bottom?
-      acc << [trace, find_segment_remote_end(trace.down, [trace])]
+      acc << [trace, find_segment_remote_end(trace, trace.down)]
     elsif trace.connected_to_right?
-      acc << [trace, find_segment_remote_end(trace.right, [trace])]
+      acc << [trace, find_segment_remote_end(trace, trace.right)]
     end
 
     acc
@@ -367,14 +366,8 @@ has_changed = true
 
 while has_changed
   stats = collect_stats(map, collect_broken_options(map))
-  print_stats stats
-
   segments = find_segments(map)
-
-  puts "Segments (#{segments.size})"
-  puts '--------'
-  segments.each { |(end1, end2)| puts "#{end1.coord} -> #{end2.coord}" }
-  puts
+  print_stats stats, segments
 
   changed_by_segments = simplify_for_segments(map, segments)
   changed_by_connections = simplify_for_connections(map)
@@ -388,122 +381,6 @@ while has_changed
   print_map(map)
   puts
 end
-
-def follow_segment(map, origin, segment_start, coord, segment = [])
-  return nil unless coord
-
-  segment_so_far = segment + [coord]
-
-  return nil if coord == segment_start
-  return nil if coord == segment[-2]
-  return segment_so_far if !segment.empty? && (coord == origin)
-  return nil if segment.include?(coord)
-
-  case coord.tile
-  when Trace::TOP_LEFT then follow_segment(map, origin, segment_start, coord.up, segment_so_far) || follow_segment(map, origin, segment_start, coord.left, segment_so_far)
-  when Trace::TOP_BOTTOM then follow_segment(map, origin, segment_start, coord.up, segment_so_far) || follow_segment(map, origin, segment_start, coord.down, segment_so_far)
-  when Trace::TOP_RIGHT then follow_segment(map, origin, segment_start, coord.up, segment_so_far) || follow_segment(map, origin, segment_start, coord.right, segment_so_far)
-  when Trace::LEFT_BOTTOM then follow_segment(map, origin, segment_start, coord.left, segment_so_far) || follow_segment(map, origin, segment_start, coord.down, segment_so_far)
-  when Trace::LEFT_RIGHT then follow_segment(map, origin, segment_start, coord.left, segment_so_far) || follow_segment(map, origin, segment_start, coord.right, segment_so_far)
-  when Trace::BOTTOM_RIGHT then follow_segment(map, origin, segment_start, coord.down, segment_so_far) || follow_segment(map, origin, segment_start, coord.right, segment_so_far)
-  when Trace::BROKEN then segment_so_far
-  else
-    raise "Problem at #{coord}"
-  end
-end
-
-def find_circuit(map, coord, target_length, path = [])
-  return false unless coord
-
-  return false if coord == path[-2]
-  return path.size == target_length if coord == path.first
-  return false if path.include?(coord)
-
-  trace = Trace.new(coord)
-  path_so_far = path + [coord]
-
-  if coord.tile == Trace::BROKEN
-    if path.last == coord.up
-      if trace.can_connect_to_left? && find_circuit(map, coord.left, target_length, path_so_far)
-        coord.tile = Trace::TOP_LEFT
-        return true
-      elsif trace.can_connect_to_bottom? && find_circuit(map, coord.down, target_length, path_so_far)
-        coord.tile = Trace::TOP_BOTTOM
-        return true
-      elsif trace.can_connect_to_right? && find_circuit(map, coord.right, target_length, path_so_far)
-        coord.tile = Trace::TOP_RIGHT
-        return true
-      else
-        return false
-      end
-    elsif path.last == coord.left
-      if trace.can_connect_to_top? && find_circuit(map, coord.up, target_length, path_so_far)
-        coord.tile = Trace::TOP_LEFT
-        return true
-      elsif trace.can_connect_to_bottom? && find_circuit(map, coord.down, target_length, path_so_far)
-        coord.tile = Trace::LEFT_BOTTOM
-        return true
-      elsif trace.can_connect_to_right? && find_circuit(map, coord.right, target_length, path_so_far)
-        coord.tile = Trace::LEFT_RIGHT
-        return true
-      else
-        return false
-      end
-    elsif path.last == coord.down
-      if trace.can_connect_to_top? && find_circuit(map, coord.up, target_length, path_so_far)
-        coord.tile = Trace::TOP_BOTTOM
-        return true
-      elsif trace.can_connect_to_left? && find_circuit(map, coord.left, target_length, path_so_far)
-        coord.tile = Trace::LEFT_BOTTOM
-        return true
-      elsif trace.can_connect_to_right? && find_circuit(map, coord.right, target_length, path_so_far)
-        coord.tile = Trace::BOTTOM_RIGHT
-        return true
-      else
-        return false
-      end
-    elsif path.last == coord.right
-      if trace.can_connect_to_top? && find_circuit(map, coord.up, target_length, path_so_far)
-        coord.tile = Trace::TOP_RIGHT
-        return true
-      elsif trace.can_connect_to_left? && find_circuit(map, coord.left, target_length, path_so_far)
-        coord.tile = Trace::LEFT_RIGHT
-        return true
-      elsif trace.can_connect_to_bottom? && find_circuit(map, coord.down, target_length, path_so_far)
-        coord.tile = Trace::BOTTOM_RIGHT
-        return true
-      else
-        return false
-      end
-    else
-      puts 'Broken Map'
-      puts '----------'
-      print_map map, path_so_far
-      raise "Broken at #{coord}"
-    end
-  else
-    segment = follow_segment(map, path_so_far.first, path.last, coord)
-    jump_to = segment.pop
-    # puts "#{'  ' * (path.size + segment.size)}#{'*' * segment.size}Jumping to #{jump_to}"
-    # print_map map, path + segment
-    find_circuit(map, jump_to, target_length, path + segment)
-  end
-end
-
-# stats = collect_stats(map, collect_broken_options(map))
-# print_stats stats
-
-puts 'Finding circuit'
-puts '---------------'
-
-find_circuit(map, Coord.for(map, 0, 0), stats[:cells] - stats[:obstructions])
-
-puts
-
-puts 'Solved Circuit'
-puts '--------------'
-print_map(map)
-puts
 
 answer = map.map.with_index do |row, x|
   row
