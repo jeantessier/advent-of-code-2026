@@ -52,6 +52,20 @@ class Trace
     ].select { it }.size
   end
 
+  def free_to_top? = coord.up&.tile == BROKEN
+  def free_to_left? = coord.left&.tile == BROKEN
+  def free_to_bottom? = coord.down&.tile == BROKEN
+  def free_to_right? = coord.right&.tile == BROKEN
+
+  def freedom_potential
+    [
+      free_to_top?,
+      free_to_left?,
+      free_to_bottom?,
+      free_to_right?,
+    ].select { it }.size
+  end
+
   COMPONENT_TO_MILLIS = {
     TOP_BOTTOM => 2,
     LEFT_RIGHT => 3,
