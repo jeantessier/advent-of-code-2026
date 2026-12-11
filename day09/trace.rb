@@ -1,5 +1,6 @@
 require './coord'
 
+# Handles tile types and connectivity logic
 class Trace
   attr_reader :coord
 

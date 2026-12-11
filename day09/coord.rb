@@ -1,3 +1,4 @@
+# Handles navigating the grid
 Coord = Data.define(:map, :x, :y) do
   def self.for(map, x, y)
     Coord.new(map, x, y) if (0...(map.size)).include?(x) && (0...(map[x].size)).include?(y)
