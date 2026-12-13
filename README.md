@@ -32,7 +32,7 @@ single script that operates on an input text file and writes to stdout.
 |:-----------:|-----------------------------------------------|--|:-----------:|:-----------:|--|---------------:|---------------:|
 | 12 |  |  |  |  |  |  |  |
 | 11 |  |  |  |  |  |  |  |
-| [10](day10) |  |  |  |  |  |  |  |
+| [10](day10) | Find paths in a set of mazes |  | 02:23:35 |  |  | 209 ms |  |
 | [9](day09) | Connect paths in a broken circuit |  | 02:36:20 | 41:25:53 |  | 630 ms | 2,561 ms |
 | [8](day08) | String manipulations to produce passwords |  | 00:18:52 |  |  | 54 ms |  |
 | [7](day07) | Compute position from arcane instructions |  | 00:46:27 |  |  | 50 ms |  |
