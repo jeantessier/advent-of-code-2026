@@ -39,13 +39,17 @@ regions.each do |region|
 end
 puts
 
-answer = regions
-           .map(&:robots)
-           .map do |robots|
-             robots
-               .map(&:shortest_distance_to_shelter)
-               .sum
-           end
+robot_distances = regions
+                    .map(&:robots)
+                    .map { |robots| robots.map(&:shortest_distance_to_shelter) }
+
+puts "Robot Distances (#{robot_distances.size})"
+puts '---------------'
+puts robot_distances.map { |distances| "#{distances.join(' + ')} = #{distances.sum}" }
+puts
+
+answer = robot_distances
+           .map(&:sum)
            .reduce(&:*)
 
 puts "Expected #{ANSWER} and was #{answer}"
