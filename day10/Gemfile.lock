@@ -1,0 +1,21 @@
+GEM
+  remote: https://rubygems.org/
+  specs:
+    bigdecimal (4.1.4)
+    rb_heap (1.1.0)
+
+PLATFORMS
+  arm64-darwin-27
+  ruby
+
+DEPENDENCIES
+  bigdecimal
+  rb_heap
+
+CHECKSUMS
+  bigdecimal (4.1.4) sha256=786b23cdc1f7d300c68400d618781cf8c812a5eceb657e7792774569a8cae593
+  bundler (4.1.0) sha256=d7b7a797b988e544a0677a9c6ed78146f2f63d05ae1af8bc7d9426cf88b46377
+  rb_heap (1.1.0) sha256=d4c42fc34aea856302aba2d58087b15fd34b1fac819e0b49728b60f73e902dd8
+
+BUNDLED WITH
+  4.1.0

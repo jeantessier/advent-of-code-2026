@@ -20,4 +20,83 @@ numbers together.
 
 ## Puzzle 2
 
+I tried progressively growing instruction sets.  For each non-terminal set, I
+would try three follow-ups (discounting going backwards) and kept the ones that
+make me progress.  I also tracked the shortest successful length encountered so
+far, so I could skip instruction sets that would be longer than the current best
+seen so far (initially &infin;).
 
+With the sample data, it finds the correct minimum for the first two regions.
+But for the third region, I get 35 instead of the expected 34.  This is because
+that sample's shortest instruction set uses a `RRRLD` start to that blocks two
+of the robots and lets the third robot to go where it needs to go.
+
+```
+Initial state:
+#########################
+#@..#...#@....#.#@......#
+#.#.#.#.#.#####.#.#.#####
+#.#...#.#.#.....#.#.....#
+#.#######.#.###.#.#####.#
+#...#...#.#...#.#.#...#.#
+#.#.#.###.###.#.#.###.#.#
+#.#....S#.....#S#...#..S#
+#########################
+
+After instruction 1 (right):
+#########################
+#.@.#...#.@...#.#.@.....#
+#.#.#.#.#.#####.#.#.#####
+#.#...#.#.#.....#.#.....#
+#.#######.#.###.#.#####.#
+#...#...#.#...#.#.#...#.#
+#.#.#.###.###.#.#.###.#.#
+#.#....S#.....#S#...#..S#
+#########################
+
+After instruction 2 (right):
+#########################
+#..@#...#..@..#.#..@....#
+#.#.#.#.#.#####.#.#.#####
+#.#...#.#.#.....#.#.....#
+#.#######.#.###.#.#####.#
+#...#...#.#...#.#.#...#.#
+#.#.#.###.###.#.#.###.#.#
+#.#....S#.....#S#...#..S#
+#########################
+
+After instruction 3 (right):
+#########################
+#..@#...#...@.#.#...@...#
+#.#.#.#.#.#####.#.#.#####
+#.#...#.#.#.....#.#.....#
+#.#######.#.###.#.#####.#
+#...#...#.#...#.#.#...#.#
+#.#.#.###.###.#.#.###.#.#
+#.#....S#.....#S#...#..S#
+#########################
+
+After instruction 4 (left):
+#########################
+#.@.#...#..@..#.#..@....#
+#.#.#.#.#.#####.#.#.#####
+#.#...#.#.#.....#.#.....#
+#.#######.#.###.#.#####.#
+#...#...#.#...#.#.#...#.#
+#.#.#.###.###.#.#.###.#.#
+#.#....S#.....#S#...#..S#
+#########################
+
+After instruction 5 (down):
+#########################
+#.@.#...#..@..#.#.......#
+#.#.#.#.#.#####.#.#@#####
+#.#...#.#.#.....#.#.....#
+#.#######.#.###.#.#####.#
+#...#...#.#...#.#.#...#.#
+#.#.#.###.###.#.#.###.#.#
+#.#....S#.....#S#...#..S#
+#########################
+```
+
+So, there are times when I should consider backtracking.
