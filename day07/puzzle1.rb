@@ -2,27 +2,30 @@
 
 # Login to https://adventofcode.com/2026/day/7/input to download 'input.txt'.
 
-require './engine'
-require './point'
+require './augmented_matrix'
+require './row'
 
 # lines = readlines
 lines = File.readlines('sample.txt', chomp: true)
-ANSWER = Point.new 10185, 13797 # (in 50 ms)
+ANSWER = "10185, 13797" # (in 61 ms)
 # lines = File.readlines('input.txt', chomp: true)
-# ANSWER = Point.new 11800, 11207 # (in 50 ms)
+# ANSWER = "11800, 11207" # (in 1,288 ms)
 
-engine = Engine.new lines
+am = lines.reduce(AugmentedMatrix.new) { |acc, line| acc << Row.from(line) }
 
-until engine.resolvable_rules.empty?
-  puts "*** #{engine.unresolved_rules.size} unresolved rules"
-  puts "*** #{engine.resolvable_rules.size} resolvable rules: #{engine.resolvable_rules.size == 1 ? engine.resolvable_rules.first.rule : engine.resolvable_rules.map(&:name).join(' ')}"
-  puts "*** #{engine.resolved_requirements.size} / #{engine.unresolved_rules_requirements.size} requirements"
-  puts
+puts "Augmented Matrix (#{am.size}x#{am.size})"
+puts '----------------'
+puts am
+puts
 
-  engine.resolve
-end
+am.gauss_jordan!
 
-answer = engine[:SHOVEL]
+puts 'Gauss-Jordan'
+puts '------------'
+puts am
+puts
+
+answer = "#{am.x(:SHOVEL).to_i}, #{am.y(:SHOVEL).to_i}"
 
 puts "Expected #{ANSWER} and was #{answer}"
 puts 'OK' if answer == ANSWER
