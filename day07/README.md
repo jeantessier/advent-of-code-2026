@@ -34,3 +34,9 @@ this point, I don't know how to translate the problem into a set of equations,
 and I wouldn't know how to then translate the equations into a matrix.
 
 I'm throwing in the towel after 25 hours.
+
+After a few days of rest, I dug out my linear algebra college textbook and read
+Chapter 1 on Gauss and Gauss-Jordan methods.  A couple of hours later, I had a
+math-based solution that worked for Puzzle 1 and Puzzle 2.  It is significantly
+slower for Puzzle 1 because it reduces the entire system of equations, even
+though Puzzle 1 only needs a small subset.
