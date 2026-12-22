@@ -18,6 +18,15 @@ The solution becomes simple: for each region, have its robots find their
 shortest path to a shelter, add the path lengths in each region, multiply the
 numbers together.
 
+### A Few Days Later
+
+Returning to the problem after a break, I figured I could map distances to the
+nearest shelter for each path position instead of re-computing
+`#paths_to_shelter` every time.  This will come in handy for Puzzle 2, but it
+also gives me a ready solution for Puzzle 1.  I don't need to move the robot,
+I just need to check the distance for its starting location.  The computation
+went from **209ms** down to **101ms**.
+
 ## Puzzle 2
 
 I tried progressively growing instruction sets.  For each non-terminal set, I

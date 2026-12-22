@@ -8,19 +8,52 @@ class Region
   attr_reader :map, :robots
 
   def initialize(lines)
-    @map = lines
-             .map do |line|
-               line.chars.map do |cell|
-                 cell == '@' ? '.' : cell
-               end
-             end
+    @map = lines.map do |line|
+      line.chars.map do |cell|
+        cell == '@' ? '.' : cell
+      end
+    end
 
     @starting_robots = lines
-                         .map.with_index { |line, x| line.chars.map.with_index { |cell, y| [x, y, cell] } }.flatten(1)
+                         .map.with_index do |line, x|
+                           line.chars.map.with_index { |cell, y| [x, y, cell] }
+                         end
+                         .flatten(1)
                          .select { |(_, _, cell)| cell == '@' }
                          .map { |(x, y, _)| Robot.new(Coord.new(@map, x, y)) }
 
     @robots = @starting_robots.map(&:clone)
+
+    @distances = lines.map do |line|
+      line.chars.map do |cell|
+        case cell
+        when '#' then '#'
+        else nil # all '.', '@', and 'S' cells
+        end
+      end
+    end
+
+    lines
+      .map.with_index do |row, x|
+        row.chars.map.with_index { |cell, y| [x, y, cell] }
+      end
+      .flatten(1)
+      .select { |(_, _, cell)| cell == 'S' }
+      .map { |(x, y, _)| fill_out_distance_from(Coord.new(@distances, x, y)) }
+  end
+
+  def fill_out_distance_from(coord, distance = 0)
+    coord.position = distance
+    coord
+      .neighbors
+      .select { |neighbor| neighbor.position.nil? }
+      .each do |neighbor|
+        fill_out_distance_from(neighbor, distance + 1)
+      end
+  end
+
+  def distance(coord)
+    Coord.new(@distances, coord.x, coord.y).position
   end
 
   def safe?(instructions = '')

@@ -24,6 +24,9 @@ Coord = Data.define(:map, :x, :y) do
   end
 
   def position = map[x][y]
+  def position=(value)
+    map[x][y] = value
+  end
 
   def neighbors
     [

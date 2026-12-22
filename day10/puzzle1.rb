@@ -7,9 +7,9 @@ require './robot'
 
 # lines = readlines
 lines = File.readlines('sample.txt', chomp: true)
-ANSWER = 48384 # (in 52 ms)
+ANSWER = 48384 # (in 84 ms)
 # lines = File.readlines('input.txt', chomp: true)
-# ANSWER = 39267072000 # (in 209 ms)
+# ANSWER = 39267072000 # (in 101 ms)
 
 groups_of_lines = [[]]
 
@@ -39,9 +39,9 @@ regions.each do |region|
 end
 puts
 
-robot_distances = regions
-                    .map(&:robots)
-                    .map { |robots| robots.map(&:shortest_distance_to_shelter) }
+robot_distances = regions.map do |region|
+  region.robots.map { |robot| region.distance(robot.coord) }
+end
 
 puts "Robot Distances (#{robot_distances.size})"
 puts '---------------'
