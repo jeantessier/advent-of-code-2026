@@ -22,11 +22,11 @@ module Math
 
   def self.character_at_pos(pos, seed = '')
     generation = pos_to_generation(pos, seed.size)
-    until generation.zero?
-      stats = generation_stats(generation, seed.size)
-      pos = stats.end - pos + generation
-      generation = pos_to_generation(pos, seed.size)
-    end
-    seed[pos - 1]
+
+    return seed[pos - 1] if generation.zero?
+
+    stats = generation_stats(generation, seed.size)
+    previous_pos = stats.end - pos + generation
+    character_at_pos(previous_pos, seed)
   end
 end
