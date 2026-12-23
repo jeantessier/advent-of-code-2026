@@ -1,6 +1,6 @@
 #!/usr/bin/env ruby
 
-require './math'
+require './helpers'
 
 # Login to https://adventofcode.com/2026/day/8/input to download 'input.txt'.
 
@@ -15,12 +15,12 @@ start = lines[1].split(/: /).last.to_i + 100_000_000_000_000
 length = lines[2].split(/: /).last.to_i
 
 (start...(start + length)).each do |pos|
-  puts "#{pos} --> #{Math.character_at_pos pos, seed}"
+  puts "#{pos} --> #{Helpers.character_at_pos pos, seed}"
 end
 
 puts
 
-answer = (start...(start + length)).map { |pos| Math.character_at_pos pos, seed }.join
+answer = (start...(start + length)).map { |pos| Helpers.character_at_pos pos, seed }.join
 
 puts "Expected #{ANSWER} and was #{answer}"
 puts 'OK' if answer == ANSWER

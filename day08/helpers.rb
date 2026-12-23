@@ -1,4 +1,4 @@
-module Math
+module Helpers
   def self.quadratic_formula(a, b, c)
     discriminant = b**2 - (4 * a * c)
 

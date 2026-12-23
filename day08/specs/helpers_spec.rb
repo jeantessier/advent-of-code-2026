@@ -1,10 +1,10 @@
-require './math'
+require './helpers'
 
-describe Math do
+describe Helpers do
   let(:seed) { 'abcde' }
 
   describe :quadratic_formula do
-    subject { Math.quadratic_formula a, b, c }
+    subject { Helpers.quadratic_formula a, b, c }
 
     context "when the formula has two roots" do
       let(:a) { 1 }
@@ -32,7 +32,7 @@ describe Math do
   end
 
   describe :pos_to_generation do
-    subject { Math.pos_to_generation pos, seed.size }
+    subject { Helpers.pos_to_generation pos, seed.size }
 
     [
       [ 1..5, 0 ],
@@ -56,7 +56,7 @@ describe Math do
   end
 
   describe :generation_stats do
-    subject { Math.generation_stats gen, seed.size }
+    subject { Helpers.generation_stats gen, seed.size }
 
     [
       [ 1, 6..6 ],
@@ -74,7 +74,7 @@ describe Math do
   end
 
   describe :character_at_pos do
-    subject { Math.character_at_pos pos, seed }
+    subject { Helpers.character_at_pos pos, seed }
 
     [
       [ 1, 'a' ],
