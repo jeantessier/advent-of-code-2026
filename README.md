@@ -34,8 +34,8 @@ single script that operates on an input text file and writes to stdout.
 | 11 |  |  |  |  |  |  |  |
 | [10](day10) | Find paths in a set of mazes |  | 02:23:35 |  |  | 101 ms |  |
 | [9](day09) | Connect paths in a broken circuit |  | 02:36:20 | 41:25:53 |  | 630 ms | 2,561 ms |
-| [8](day08) | String manipulations to produce passwords |  | 00:18:52 |  |  | 54 ms |  |
-| [7](day07) | Compute position from arcane instructions |  | 00:46:27 | +days |  | 1,288 ms | 1,319 ms |
+| [8](day08) | String manipulations to produce passwords |  | 00:18:52 | _days_ |  | 54 ms | 62 ms |
+| [7](day07) | Compute position from arcane instructions |  | 00:46:27 | _days_ |  | 1,288 ms | 1,319 ms |
 | [6](day06) | Find center node and target node in a connected graph |  | 01:19:33 | 22:29:48 |  | 207 ms | 258 ms |
 | [5](day05) | How many numbers can I generate by pressing buttons |  | 01:37:41 | 04:35:25 |  | 58 ms | 363 ms |
 | [4](day04) | Find shortest set of instructions to recreate barcodes |  | 02:22:58 | 05:17:50 |  | 88 ms | 669 ms |
