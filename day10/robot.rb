@@ -3,12 +3,13 @@ require './coord'
 class Robot
   attr_reader :coord
 
-  def initialize(coord)
+  def initialize(coord, distances)
     @coord = coord
+    @distances = distances
   end
 
   def clone
-    Robot.new(coord)
+    Robot.new(coord, @distances)
   end
 
   def up
@@ -47,10 +48,24 @@ class Robot
   end
 
   def shortest_distance_to_shelter
+    @distances[coord.x][coord.y]
+  end
+
+  def instruction_sets_to_shelter
     coord
       .paths_to_shelter
-      .map(&:size)
-      .min
+      .map do |path|
+        path
+          .each_cons(2)
+          .map do |coord1, coord2|
+            if coord1.x == coord2.x
+              coord1.y < coord2.y ? 'R' : 'L'
+            else
+              coord1.x < coord2.x ? 'D' : 'U'
+            end
+          end
+          .join
+      end
   end
 
   def safe? = coord.position == 'S'

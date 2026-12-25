@@ -39,7 +39,7 @@ regions.each do |region|
 end
 puts
 
-# test = regions.last.find_broadcast
+# test = regions.first.find_broadcast
 # puts "test: #{test}"
 # $stdin.gets
 

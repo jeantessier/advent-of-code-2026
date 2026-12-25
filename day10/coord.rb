@@ -36,7 +36,7 @@ Coord = Data.define(:map, :x, :y) do
 
   def paths_to_shelter(path = [])
     return [] if path.include?(self)
-    return [path] if position == 'S'
+    return [path + [self]] if position == 'S'
 
     neighbors
       .reject { |neighbor| neighbor.position == '#' }

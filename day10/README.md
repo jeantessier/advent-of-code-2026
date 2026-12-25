@@ -109,3 +109,36 @@ After instruction 5 (down):
 ```
 
 So, there are times when I should consider backtracking.
+
+### A Few Days Later
+
+I tried various score functions to drive the algorithm towards solutions and
+trim out candidates that would be longer than the current shortest path so far.
+
+Alternative approach:
+
+> I verified the assumption that each robot has a single path to its shelter
+> that does now turn back onto itself.
+
+1. Find the shortest path for each robot
+2. Express each path as a set of `U`, `D`, `L`, `R` instructions
+3. A solution **must** include each set of instructions, possibly with some
+   no-op segments sprinkled in
+4. Figure out how to combine the sets around shared sequences of instructions
+
+Another alternative:
+
+1. Each robot is a state machine
+2. Instructions are transitions that move the robot between states
+3. No-ops are transactions back to the same state
+4. Figure out a set of instructions after which each robot in its end state
+
+> I generated UML state diagrams for the samples using
+> [PlantUML](https://plantuml.com/).
+> ```bash
+> java -jar ~/language/Java/PlantUML/plantuml-1.2026.10.jar *.puml
+> ```
+
+![First Region](sample_region_1.png)
+![Second Region](sample_region_2.png)
+![Third Region](sample_region_3.png)
