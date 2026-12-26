@@ -142,3 +142,42 @@ Another alternative:
 ![First Region](sample_region_1.png)
 ![Second Region](sample_region_2.png)
 ![Third Region](sample_region_3.png)
+
+### Back to Original Approach
+
+The approach with strings is too complex.  The approach with state machines has
+the same difficulty as the exploring the maze, just expressed differently.
+
+On
+[Reddit](https://www.reddit.com/r/adventofcode/comments/1yipo89/2026_day_10_part_2_need_help_with_algorithm_to/),
+people are using the
+[A* algorithm](https://en.wikipedia.org/wiki/A*_search_algorithm) to find the
+shortest set of instructions.  This is essentially what I have been trying, but
+I was struggling with finding the right heuristic function _h()_ and the correct
+trimming logic.
+
+I tried the A* logic without trimming, and it worked on the samples in
+**43,727ms**.  I added a tie-breaker to the sorting criteria in the A*
+algorithm's priority queue to favor longer instruction sets when the heuristic
+function alone ties.  This took execution down to **26,513ms**.  But it was
+still too slow for the real input.
+
+With trimming in place to limit backtracking to cases that actually make
+progress, the samples ran in **633ms**.  This time, I could actually get results
+for the first 4 out of 5 problems in the input.  The last one eventually came
+back after 6 hours.  Fixing a bug in the trimming logic brought it down to 41
+minutes.  The total runtime was **2,466,850ms**.
+
+| Region | Size | Answer | Run Time | Priority Queue Size |
+|:-------|:----:|:------:|---------:|--------------------:|
+| Sample 1 | 7x19 | 21 | 21 ms | 103 |
+| Sample 2 | 7x25 | 16 | 23 ms | 167 |
+| Sample 3 | 9x25 | 34 | 287 ms | 1,413 |
+| Input 1 | 9x33 | 29 | 977 ms | 3,963 |
+| Input 2 | 7x73 | 24 | 49,874 ms | 71,399 |
+| Input 3 | 9x41 | 35 | 14,871 ms | 24,536 |
+| Input 4 | 17x49 | 67 | 46,418 ms | 63,617 |
+| Input 5 | 49x97 | 553 | 2,354,597 ms | 167,895 |
+
+A* was the bane of me back in on Day 17 in 2023.  I'm glad I got it to work this
+time.

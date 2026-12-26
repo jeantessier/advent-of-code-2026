@@ -11,7 +11,7 @@ require './robot'
 lines = File.readlines('sample.txt', chomp: true)
 ANSWER = 11424 # 21 * 16 * 34 (in 437 ms)
 # lines = File.readlines('input.txt', chomp: true)
-# ANSWER = 902562360 # 29 * 24 * 35 * 67 * 553 (in 21,898,400 ms (6h4m58s))
+# ANSWER = 902562360 # 29 * 24 * 35 * 67 * 553 (in 2,466,850 ms (41m6s))
 
 groups_of_lines = [[]]
 
