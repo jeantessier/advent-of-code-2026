@@ -1,5 +1,7 @@
 #!/usr/bin/env ruby
 
+require 'time'
+
 require './region'
 require './robot'
 
@@ -7,8 +9,15 @@ require './robot'
 
 # lines = readlines
 lines = File.readlines('sample.txt', chomp: true)
-ANSWER = 21 * 16 * 34 # (in ? ms)
+KNOWN_SOLUTIONS = %w[
+  RRRRDLLLLDDDDRRUURRDD
+  DDRRRRDDLLDRDRRR
+  RRRLDLLDDDDRRDDRRRRUULLLUURRRRDDDD
+]
+ANSWER = 21 * 16 * 34 # (in 27,216 ms)
 # lines = File.readlines('input.txt', chomp: true)
+# KNOWN_SOLUTIONS = %w[
+# ]
 # ANSWER = -1 # (in ? ms)
 
 groups_of_lines = [[]]
@@ -39,14 +48,33 @@ regions.each do |region|
 end
 puts
 
-# test = regions.first.find_broadcast
+# test = regions.first.find_broadcast 'RRRRDLLLLDDDDRRUURRDD'
+# # test = regions.last.find_broadcast 'RRRLDLLDDDDRRDDRRRRUULLLUURRRRDDDD'
 # puts "test: #{test}"
 # $stdin.gets
 
-broadcast_lengths = regions.map(&:find_broadcast)
+def with_timing(label)
+  puts "Starting #{label}"
+  start = Time.now
+  yield
+ensure
+  stop = Time.now
+  message = label ? "#{label} timing" : 'timing'
+  puts "#{message}: #{stop - start}"
+end
 
-puts "Broadcast Lengths (#{broadcast_lengths.size})"
-puts '-----------------'
+broadcasts = regions.map.with_index { |region, idx| with_timing("Region #{idx + 1}") { region.find_broadcast KNOWN_SOLUTIONS[idx] } }
+puts
+
+puts "Broadcasts (#{broadcasts.size})"
+puts '----------'
+broadcasts.each { |broadcast| puts "#{broadcast} (#{broadcast.size})" }
+puts
+
+broadcast_lengths = broadcasts.map(&:size)
+
+puts "Answer"
+puts '------'
 puts broadcast_lengths.join(' * ')
 puts
 

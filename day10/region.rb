@@ -94,51 +94,57 @@ class Region
       end
   end
 
-  def find_broadcast
+  def find_broadcast(known_solution = nil)
     memory = Hash.new(BigDecimal::INFINITY)
-    best_length = BigDecimal::INFINITY
+    solution = nil
 
-    candidates = Heap.new { |a, b| a.score < b.score }
+    candidates = Heap.new do |a, b|
+      if a.score == b.score
+        a.instructions.size > b.instructions.size
+      else
+        a.score < b.score
+      end
+    end
     candidates << Candidate.new('', @starting_robots)
 
-    until candidates.empty?
+    while solution.nil? && !candidates.empty?
       candidate = candidates.pop
 
-      memory[candidate.coords] = candidate.instructions.size + candidate.score
+      memory[candidate.coords] = candidate.cost + candidate.distances.sum
 
-      next if (candidate.instructions.size + candidate.distances.max) >= best_length
-
-      if candidate.score.zero?
-        puts "SOLUTION: #{candidate}"
-        best_length = candidate.instructions.size if candidate.instructions.size < best_length
-        puts "best length: #{best_length}"
+      if candidate.goal.zero?
+        puts "SOLUTION: #{candidate} (#{candidates.size} other candidates)"
+        solution = candidate.instructions
         next
       end
 
-      puts ">>> #{best_length} vs. #{candidate.instructions.size} \"#{candidate.instructions}\""
+      # puts "  >> #{candidate}"
 
       [:U, :L, :D, :R]
         .reduce({}) do |acc, direction|
           acc[direction] = robots_after(candidate.instructions + direction.to_s)
           acc
         end
-        # reject directions where no robot can move
+        # reject directions where no robots can move
         .reject { |_, future_robots| candidate.robots.zip(future_robots).all? { |r1, r2| r1.coord == r2.coord } }
-        # .tap { |h| puts ">   #{h.keys}" }
-        # reject directions that are pure regressions (???) memory has to detect useless backtracking
-        .reject { |_, future_robots| candidate.instructions.size + candidate.score > memory[future_robots.map(&:coord)] }
-        # .tap { |h| puts ">>  #{h.keys}" }
+        # reject backtracking that doesn't improve progress
+        .reject { |_, future_robots| candidate.cost + candidate.distances.sum >= memory[future_robots.map(&:coord)] }
         .each do |direction, future_robots|
           # score needs to guide towards solutions, something like distances.sum
-          candidates << Candidate.new(candidate.instructions + direction.to_s, future_robots)
+          new_candidate = Candidate.new(candidate.instructions + direction.to_s, future_robots)
+          # puts "<<   #{new_candidate}"
+          candidates << new_candidate
         end
 
-      # puts "#{candidates.size} candidates: #{candidates.peak}"
-      # puts candidates.to_a
-      # $stdin.gets
+      if known_solution&.start_with?(candidate.instructions)
+        puts "|#{candidates.size}| >> #{candidate}"
+        # puts "#{candidates.size} candidates: #{candidates.peak}"
+        # puts candidates.to_a
+        # $stdin.gets
+      end
     end
 
-    best_length
+    solution
   end
 
   def print(local_robots = nil, out = $stdout)

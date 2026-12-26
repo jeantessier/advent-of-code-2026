@@ -1,18 +1,12 @@
 Candidate = Data.define(:instructions, :robots) do
-  def distances
-    robots.map(&:shortest_distance_to_shelter)
-  end
+  def coords = robots.map(&:coord)
+  def distances = robots.map(&:shortest_distance_to_shelter)
 
-  def score
-    distances.sum
-    # instructions.size + distances.max
-  end
-
-  def coords
-    robots.map(&:coord)
-  end
+  def cost = instructions.size
+  def goal = distances.max
+  def score = cost + goal
 
   def to_s
-    "\"#{instructions}\" (#{instructions.size}) [#{distances.join(', ')}] -- #{score}"
+    "\"#{instructions}\" #{coords.join(' | ')} [#{distances.join(', ')}] -- #{cost} + #{goal} = *** #{score} ***"
   end
 end
