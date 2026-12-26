@@ -47,8 +47,8 @@ distance and remove the first instance of that color from the remainder.  Rinse,
 lathe, repeat.  I have to go to each entry in the program, and for each search
 for the next;  so O(n<sup>2</sup>).
 
-Then, I thought, I don't need to go through every waypoint;  I just need to know
-how many there are of each color.  Om  my second attempt, I got a histogram and
+Then I thought, I don't need to go through every waypoint;  I just need to know
+how many there are of each color.  On  my second attempt, I got a histogram and
 worked from that.  If there are N `r`s, I go through them in 6xN units.  From
 the last `r`, let's say the farthest next waypoint is `v` and there are M of
 them.  I travel 5 units to the first `v` and then 6x(M-1) units to the last `v`.
