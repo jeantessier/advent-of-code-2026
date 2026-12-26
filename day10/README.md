@@ -179,5 +179,6 @@ minutes.  The total runtime was **2,466,850ms**.
 | Input 4 | 17x49 | 67 | 46,418 ms | 63,617 |
 | Input 5 | 49x97 | 553 | 2,354,597 ms | 167,895 |
 
-A* was the bane of me back in on Day 17 in 2023.  I'm glad I got it to work this
-time.
+The A* algorithm was the bane of me back in on
+[Day 17 in 2023](https://github.com/jeantessier/advent-of-code-2023/tree/main/day17).
+I'm glad I was able to make it work this time.
