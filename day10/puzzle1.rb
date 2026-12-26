@@ -40,7 +40,7 @@ end
 puts
 
 robot_distances = regions.map do |region|
-  region.robots.map { |robot| region.distance(robot.coord) }
+  region.robots.map(&:shortest_distance_to_shelter)
 end
 
 puts "Robot Distances (#{robot_distances.size})"

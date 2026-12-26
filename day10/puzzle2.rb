@@ -9,16 +9,9 @@ require './robot'
 
 # lines = readlines
 lines = File.readlines('sample.txt', chomp: true)
-KNOWN_SOLUTIONS = %w[
-  RRRRDLLLLDDDDRRUURRDD
-  DDRRRRDDLLDRDRRR
-  RRRLDLLDDDDRRDDRRRRUULLLUURRRRDDDD
-]
-ANSWER = 21 * 16 * 34 # (in 27,216 ms)
+ANSWER = 11424 # 21 * 16 * 34 (in 437 ms)
 # lines = File.readlines('input.txt', chomp: true)
-# KNOWN_SOLUTIONS = %w[
-# ]
-# ANSWER = -1 # (in ? ms)
+# ANSWER = 902562360 # 29 * 24 * 35 * 67 * 553 (in 21,898,400 ms (6h4m58s))
 
 groups_of_lines = [[]]
 
@@ -63,7 +56,7 @@ ensure
   puts "#{message}: #{stop - start}"
 end
 
-broadcasts = regions.map.with_index { |region, idx| with_timing("Region #{idx + 1}") { region.find_broadcast KNOWN_SOLUTIONS[idx] } }
+broadcasts = regions.map.with_index { |region, idx| with_timing("Region #{idx + 1}") { region.find_broadcast } }
 puts
 
 puts "Broadcasts (#{broadcasts.size})"

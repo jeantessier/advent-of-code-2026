@@ -53,11 +53,6 @@ class Region
       end
   end
 
-  def distance(coord)
-    # @distances[coord.x][coord.y]
-    Coord.new(@distances, coord.x, coord.y).position
-  end
-
   def safe?(instructions = '')
     base_robots = @starting_robots.map(&:clone)
     base_robots.each do |robot|
@@ -70,22 +65,6 @@ class Region
     robots.map(&:shortest_distance_to_shelter) # .sum
   end
 
-  def broadcast(base_instructions, next_instruction)
-    base_robots = @starting_robots.map(&:clone)
-    base_robots.each do |robot|
-      robot.follow base_instructions
-    end
-
-    next_robots = base_robots
-                    .map(&:clone)
-                    .each { |robot| robot.follow next_instruction }
-
-    # print next_robots
-    # puts "[#{scores.map { |(base_score, next_score)| base_score - next_score }.join(', ')}]"
-
-    next_robots
-  end
-
   def robots_after(instructions)
     @starting_robots
       .map(&:clone)
@@ -94,7 +73,7 @@ class Region
       end
   end
 
-  def find_broadcast(known_solution = nil)
+  def find_broadcast
     memory = Hash.new(BigDecimal::INFINITY)
     solution = nil
 
@@ -118,8 +97,6 @@ class Region
         next
       end
 
-      # puts "  >> #{candidate}"
-
       [:U, :L, :D, :R]
         .reduce({}) do |acc, direction|
           acc[direction] = robots_after(candidate.instructions + direction.to_s)
@@ -128,20 +105,10 @@ class Region
         # reject directions where no robots can move
         .reject { |_, future_robots| candidate.robots.zip(future_robots).all? { |r1, r2| r1.coord == r2.coord } }
         # reject backtracking that doesn't improve progress
-        .reject { |_, future_robots| candidate.cost + candidate.distances.sum >= memory[future_robots.map(&:coord)] }
+        .reject { |_, future_robots| candidate.cost + 1 + future_robots.map(&:shortest_distance_to_shelter).sum >= memory[future_robots.map(&:coord)] }
         .each do |direction, future_robots|
-          # score needs to guide towards solutions, something like distances.sum
-          new_candidate = Candidate.new(candidate.instructions + direction.to_s, future_robots)
-          # puts "<<   #{new_candidate}"
-          candidates << new_candidate
+          candidates << Candidate.new(candidate.instructions + direction.to_s, future_robots)
         end
-
-      if known_solution&.start_with?(candidate.instructions)
-        puts "|#{candidates.size}| >> #{candidate}"
-        # puts "#{candidates.size} candidates: #{candidates.peak}"
-        # puts candidates.to_a
-        # $stdin.gets
-      end
     end
 
     solution
