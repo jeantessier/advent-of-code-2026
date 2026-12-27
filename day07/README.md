@@ -82,16 +82,16 @@ For X                           For Y
 All the instructions from the sample yield these systems of equations:
 
 ```
-For X                             For Y
------                             -----
- 1xA                 = 10606       1xA                 = 13707
--1xA + 1xB           = 17         -1xA + 1xB           = -161
--1xD + 1xC           = -91        -1xD + 1xC           = 60
- 1xE                 = 10379       1xE                 = 13888
--1xH + 1xG           = 0          -1xH + 1xG           = 0
--1xC + 2xSHOVEL -1xF = 0          -1xC + 2xSHOVEL -1xF = 0
- 1xF                 = 9960        1xF                 = 13817
--1xB + 2xD      -1xE = 0          -1xB + 2xD      -1xE = 0
+For X                                 For Y
+-----                                 -----
+ 1xA                 = 10606           1xA                 = 13707
+-1xA + 1xB           = 17             -1xA + 1xB           = -161
+-1xD + 1xC           = -91            -1xD + 1xC           = 60
+ 1xE                 = 10379           1xE                 = 13888
+-1xH + 1xG           = 0              -1xH + 1xG           = 0
+-1xC + 2xSHOVEL -1xF = 0              -1xC + 2xSHOVEL -1xF = 0
+ 1xF                 = 9960            1xF                 = 13817
+-1xB + 2xD      -1xE = 0              -1xB + 2xD      -1xE = 0
 ```
 
 The augmented matrix for both systems is:
@@ -137,4 +137,4 @@ resolve `G` and `H`, but they don't contribute to the solution so it doesn't
 matter in the end.
 
 The algorithm takes O(n<sup>3</sup>) for an n x n matrix.  It resolves the real
-input, including `SHOVEL` and `X`, in **1,200ms** to **1,300ms**.
+input, including `SHOVEL` and `X`, in the **1,200&ndash;1,300ms** range.
