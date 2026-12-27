@@ -82,16 +82,16 @@ For X                           For Y
 All the instructions from the sample yield these systems of equations:
 
 ```
-For X                           For Y
------                           -----
-1xA = 10606                     1xA = 13707
--1xA + 1xB = 17                 -1xA + 1xB = -161
--1xD + 1xC = -91                -1xD + 1xC = 60
-1xE = 10379                     1xE = 13888
--1xH + 1xG = 0                 -1xH + 1xG = 0
--1xC + 2xSHOVEL -1xF = 0       -1xC + 2xSHOVEL -1xF = 0
-1xF = 9960                      1xF = 13817
--1xB + 2xD -1xE = 0             -1xB + 2xD -1xE = 0
+For X                             For Y
+-----                             -----
+ 1xA                 = 10606       1xA                 = 13707
+-1xA + 1xB           = 17         -1xA + 1xB           = -161
+-1xD + 1xC           = -91        -1xD + 1xC           = 60
+ 1xE                 = 10379       1xE                 = 13888
+-1xH + 1xG           = 0          -1xH + 1xG           = 0
+-1xC + 2xSHOVEL -1xF = 0          -1xC + 2xSHOVEL -1xF = 0
+ 1xF                 = 9960        1xF                 = 13817
+-1xB + 2xD      -1xE = 0          -1xB + 2xD      -1xE = 0
 ```
 
 The augmented matrix for both systems is:
@@ -112,7 +112,7 @@ The augmented matrix for both systems is:
 |   0   0   0   0   1   0   0   0   0   |   10379   13888   |
 |   0   0   0   0   0   1   0   0   0   |    9960   13817   |
 |   0   0   0   0   0   0   1  -1   0   |       0       0   |
-|   0   0  -1   0   0   1   0   0   2   |       0       0   |
+|   0   0  -1   0   0  -1   0   0   2   |       0       0   |
  \                                                         /
 ```
 
