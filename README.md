@@ -31,7 +31,7 @@ single script that operates on an input text file and writes to stdout.
 | Day | Challenge |  | Part 1 Coding Time | Part 2 Coding Time |  | Part 1 Runtime | Part 2 Runtime |
 |:-----------:|--------------------------------------------------------|--|:------------------:|:------------------:|--|---------------:|---------------:|
 | 12 |  |  |  |  |  |  |  |
-| [11](day11) | Run a computer program from an starting `acc` value |  | 00:12:51 |  |  | 39 ms |  |
+| [11](day11) | Run a computer program from an starting `acc` value |  | 00:12:51 | 09:41:04 |  | 39 ms | 484 ms |
 | [10](day10) | Find paths in a set of mazes |  | 02:23:35 | _days_ |  | 101 ms | 2,466,850 ms |
 | [9](day09) | Connect paths in a broken circuit |  | 02:36:20 | 41:25:53 |  | 630 ms | 2,561 ms |
 | [8](day08) | String manipulations to produce passwords |  | 00:18:52 | _days_ |  | 54 ms | 62 ms |
