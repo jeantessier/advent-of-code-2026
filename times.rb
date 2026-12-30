@@ -6,6 +6,8 @@
 #     ./times.rb <start> <time to puzzle 1> <time to puzzle 2>
 #
 
+require 'time'
+
 SECONDS_PER_SECOND = 1
 SECONDS_PER_MINUTE = 60 * SECONDS_PER_SECOND
 SECONDS_PER_HOUR = 60 * SECONDS_PER_MINUTE
@@ -18,13 +20,10 @@ COMPONENTS = {
   s: SECONDS_PER_SECOND,
 }
 
-timestamps = ARGV
-  .map { |s| s.split /:/ }
-  .map { |triplet| triplet.map(&:to_i) }
-  .map { |triplet| triplet.reduce(0) { |acc, n| (acc * 60) + n } }
+timestamps = ARGV.map { |s| DateTime.iso8601 s }
 
 labels = timestamps
-  .map { |timestamp| timestamp - timestamps.first }
+  .map { |timestamp| timestamp.to_time.to_i - timestamps.first.to_time.to_i }
   .map do |delta|
     COMPONENTS.map do |unit, count|
       part = (delta / count) > 0 ? "#{delta / count}#{unit}" : nil
