@@ -11,33 +11,35 @@ ANSWER = 19472200 # (in ? ms)
 # lines = File.readlines('input.txt', chomp: true)
 # ANSWER = -1 # (in ? ms)
 
-ROOM_REGEX = /Room "(?<room>.)":/
-MUNDANE_REGEX = /^[#.]+$/
-
 rooms = {}
 current_room = nil
-recursive_map = []
-mundane_map = []
+current_map = []
 
 lines.each do |line|
-  room_match = line.match(ROOM_REGEX)
-  mundane_match = line.match(MUNDANE_REGEX)
-
-  if room_match
-    current_room = {
-      name: room_match[:room],
-    }
-    rooms[room_match[:room]] = current_room
-  elsif mundane_match
-    mundane_map << line
+  if line.start_with?('Room')
+    name = line[6]
+    current_room = { name: }
+    rooms[name] = current_room
   elsif line.empty?
-    current_room[:mundane] = MundaneRoom.new(current_room[:name], mundane_map) unless mundane_map.empty?
-    current_room[:recursive] = RecursiveRoom.new(current_room[:name], recursive_map) unless recursive_map.empty?
+    unless current_map.empty?
+      if current_map.first.first == '#'
+        current_room[:mundane] = MundaneRoom.new(current_room[:name], current_map)
+      else
+        current_room[:recursive] = RecursiveRoom.new(current_room[:name], current_map)
+      end
+    end
 
-    mundane_map = []
-    recursive_map = []
+    current_map = []
   else
-    recursive_map << line
+    current_map << line.chars
+  end
+end
+
+unless current_map.empty?
+  if current_map.first.first == '#'
+    current_room[:mundane] = MundaneRoom.new(current_room[:name], current_map)
+  else
+    current_room[:recursive] = RecursiveRoom.new(current_room[:name], current_map)
   end
 end
 
@@ -46,8 +48,16 @@ puts '-----'
 rooms.each do |name, room|
   puts
   puts "Room \"#{name}\""
-  room[:recursive].zip(room[:mundane]).each do |(recursive_row, mundane_row)|
+  room[:recursive].map.zip(room[:mundane].map).each do |(recursive_row, mundane_row)|
     puts "          #{recursive_row.join}          #{mundane_row.join}"
+  end
+  puts
+  'ULDR'
+    .chars
+    .map(&:to_sym)
+    .combination(2)
+    .each do |from, to|
+    puts "          #{from} -> #{to}: #{room[:recursive].side_to_side_distances[from][to]}          #{from} -> #{to}: #{room[:mundane].side_to_side_distances[from][to]}"
   end
 end
 puts
