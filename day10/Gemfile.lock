@@ -1,7 +1,6 @@
 GEM
   remote: https://rubygems.org/
   specs:
-    bigdecimal (4.1.4)
     rb_heap (1.1.0)
 
 PLATFORMS
@@ -9,11 +8,9 @@ PLATFORMS
   ruby
 
 DEPENDENCIES
-  bigdecimal
   rb_heap
 
 CHECKSUMS
-  bigdecimal (4.1.4) sha256=786b23cdc1f7d300c68400d618781cf8c812a5eceb657e7792774569a8cae593
   rb_heap (1.1.0) sha256=d4c42fc34aea856302aba2d58087b15fd34b1fac819e0b49728b60f73e902dd8
 
 BUNDLED WITH
