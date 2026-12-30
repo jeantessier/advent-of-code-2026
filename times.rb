@@ -5,6 +5,9 @@
 #
 #     ./times.rb <start> <time to puzzle 1> <time to puzzle 2>
 #
+# Each date can be ISO 8601: `2026-12-28T11:24:22` or just a time in the current
+# date: `20:26:17`.
+#
 
 require 'time'
 
